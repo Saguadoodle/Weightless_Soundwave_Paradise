@@ -147,6 +147,7 @@ export function LyricsDrawer({
               原唱：{song.credits.originalArtist}
               {song.credits.lyricist ? ` · 词：${song.credits.lyricist}` : ''}
               {song.credits.composer ? ` · 曲：${song.credits.composer}` : ''}
+              {song.credits.versionHint ? ` · ${song.credits.versionHint}` : ''}
             </p>
           </div>
 

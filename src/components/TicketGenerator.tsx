@@ -8,57 +8,69 @@ interface TicketGeneratorProps {
   preselectedSongId: string | null;
 }
 
-type TicketStyle = 'klein' | 'obsidian' | 'editorial';
+type TicketStyle = 'poster' | 'obsidian' | 'editorial';
 
 interface TicketPalette {
-  bg: string;
+  bgTop: string;
+  bgBottom: string;
+  useMist: boolean;
   cardBorder: string;
   titleColor: string;
   bodyColor: string;
   mutedColor: string;
-  accentBar: string;
-  accentText: string;
-  notchBg: string;
+  ribbonColor: string;
+  quoteBg: string;
+  quoteBar: string;
   divider: string;
+  notchBg: string;
   barcodeColor: string;
 }
 
 const PALETTES: Record<TicketStyle, TicketPalette> = {
-  klein: {
-    bg: '#0023B2',
-    cardBorder: 'rgba(255,255,255,0.28)',
+  poster: {
+    bgTop: '#0015D6',
+    bgBottom: '#000EA6',
+    useMist: true,
+    cardBorder: 'rgba(255,255,255,0.3)',
     titleColor: '#FFFFFF',
-    bodyColor: '#F5F7FF',
-    mutedColor: 'rgba(245,247,255,0.72)',
-    accentBar: '#080A12',
-    accentText: '#FFFFFF',
-    notchBg: '#07080D',
-    divider: 'rgba(255,255,255,0.34)',
-    barcodeColor: 'rgba(255,255,255,0.88)',
+    bodyColor: '#F6F8FF',
+    mutedColor: 'rgba(240,244,255,0.78)',
+    ribbonColor: 'rgba(255,255,255,0.9)',
+    quoteBg: 'rgba(5, 10, 48, 0.28)',
+    quoteBar: '#FFFFFF',
+    divider: 'rgba(255,255,255,0.42)',
+    notchBg: '#050712',
+    barcodeColor: 'rgba(255,255,255,0.92)',
   },
   obsidian: {
-    bg: '#0B0D14',
-    cardBorder: 'rgba(51,92,255,0.55)',
+    bgTop: '#090C1C',
+    bgBottom: '#050712',
+    useMist: false,
+    cardBorder: 'rgba(69,104,255,0.58)',
     titleColor: '#F5F7FF',
-    bodyColor: '#E5E9F8',
-    mutedColor: 'rgba(182,192,222,0.75)',
-    accentBar: '#0023B2',
-    accentText: '#FFFFFF',
-    notchBg: '#07080D',
-    divider: 'rgba(51,92,255,0.45)',
-    barcodeColor: '#3B63FF',
+    bodyColor: '#E5E9FA',
+    mutedColor: 'rgba(176,188,224,0.78)',
+    ribbonColor: 'rgba(116,144,255,0.85)',
+    quoteBg: 'rgba(0, 21, 214, 0.22)',
+    quoteBar: '#4568FF',
+    divider: 'rgba(69,104,255,0.48)',
+    notchBg: '#050712',
+    barcodeColor: '#5C7CFF',
   },
   editorial: {
-    bg: '#F6F6F4',
-    cardBorder: '#0023B2',
-    titleColor: '#0023B2',
-    bodyColor: '#111319',
-    mutedColor: '#565E72',
-    accentBar: '#0023B2',
-    accentText: '#FFFFFF',
-    notchBg: '#07080D',
-    divider: 'rgba(0,35,178,0.3)',
-    barcodeColor: '#0023B2',
+    bgTop: '#F3F5FB',
+    bgBottom: '#EAEFF9',
+    useMist: false,
+    cardBorder: '#0015D6',
+    titleColor: '#0015D6',
+    bodyColor: '#101424',
+    mutedColor: '#4E5874',
+    ribbonColor: 'rgba(0,21,214,0.52)',
+    quoteBg: 'rgba(0, 21, 214, 0.06)',
+    quoteBar: '#0015D6',
+    divider: 'rgba(0,21,214,0.3)',
+    notchBg: '#050712',
+    barcodeColor: '#0015D6',
   },
 };
 
@@ -93,44 +105,29 @@ export function TicketGenerator({
   allSongs,
   preselectedSongId,
 }: TicketGeneratorProps) {
-  const [guestName, setGuestName] = useState('失重旅人');
+  const [audienceId, setAudienceId] = useState('@失重旅人');
+  const [signature, setSignature] = useState('临港117前排听众 · 沉浸在声浪里');
   const [selectedSongId, setSelectedSongId] = useState(
     preselectedSongId || allSongs[0]?.id || '',
   );
-  const [customQuote, setCustomQuote] = useState(
+  const [customMessage, setCustomMessage] = useState(
     allSongs[0]?.goldenLine || '当音乐消解现实的重量，所有情绪随声浪自由漂浮。',
   );
-  const [style, setStyle] = useState<TicketStyle>('klein');
+  const [style, setStyle] = useState<TicketStyle>('poster');
   const [ticketNo, setTicketNo] = useState(() =>
     String(Math.floor(1000 + Math.random() * 9000)),
   );
   const [previewUrl, setPreviewUrl] = useState<string>('');
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const heroImgRef = useRef<HTMLImageElement | null>(null);
-  const [imgReady, setImgReady] = useState(false);
 
   useEffect(() => {
     if (!preselectedSongId) return;
     const found = allSongs.find((s) => s.id === preselectedSongId);
     if (found) {
       setSelectedSongId(found.id);
-      setCustomQuote(found.goldenLine);
+      setCustomMessage(found.goldenLine);
     }
   }, [preselectedSongId, allSongs]);
-
-  useEffect(() => {
-    const img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.onload = () => {
-      heroImgRef.current = img;
-      setImgReady(true);
-    };
-    img.onerror = () => {
-      heroImgRef.current = null;
-      setImgReady(true);
-    };
-    img.src = show.heroMedia.src;
-  }, [show.heroMedia.src]);
 
   const selectedSong = useMemo(
     () => allSongs.find((s) => s.id === selectedSongId) ?? allSongs[0],
@@ -144,97 +141,112 @@ export function TicketGenerator({
     if (!ctx) return;
 
     const W = 840;
-    const H = 1320;
+    const H = 1380;
     canvas.width = W;
     canvas.height = H;
 
     const p = PALETTES[style];
 
-    // Base card fill
-    ctx.fillStyle = p.bg;
+    // Base background gradient
+    const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+    bgGrad.addColorStop(0, p.bgTop);
+    bgGrad.addColorStop(1, p.bgBottom);
+    ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, W, H);
 
-    // Subtle outer border frame
+    // Misty silver-white cloud wash in upper-left (signature of 12.17 poster)
+    if (p.useMist) {
+      const mist = ctx.createRadialGradient(90, 80, 20, 170, 140, 620);
+      mist.addColorStop(0, 'rgba(235, 240, 250, 0.96)');
+      mist.addColorStop(0.32, 'rgba(182, 196, 232, 0.62)');
+      mist.addColorStop(0.65, 'rgba(42, 72, 218, 0.16)');
+      mist.addColorStop(1, 'rgba(0, 21, 214, 0)');
+      ctx.fillStyle = mist;
+      ctx.fillRect(0, 0, W, H * 0.68);
+    }
+
+    // Subtle dark spine on left edge echoing poster Pages 2-5
+    ctx.fillStyle = style === 'editorial' ? '#0015D6' : '#060812';
+    ctx.fillRect(0, 0, 18, H);
+
+    // Crisp editorial outer frame
     ctx.strokeStyle = p.cardBorder;
-    ctx.lineWidth = 3;
-    ctx.strokeRect(24, 24, W - 48, H - 48);
+    ctx.lineWidth = 2;
+    ctx.strokeRect(36, 28, W - 64, H - 56);
 
-    // Top metadata band
-    ctx.fillStyle = p.accentBar;
-    ctx.fillRect(24, 24, W - 48, 66);
-
-    ctx.fillStyle = p.accentText;
-    ctx.font = '700 20px "Space Grotesk", sans-serif';
-    ctx.fillText('FOUR SEASONS MUSICAL THEATRE', 54, 64);
+    // Top Header: Troupe name (left) & Date + Serial (right)
+    ctx.fillStyle = p.useMist ? '#16268A' : p.titleColor;
+    ctx.font = '700 22px "Noto Serif SC", "Songti SC", serif';
+    ctx.fillText(show.troupeName, 66, 78);
 
     ctx.textAlign = 'right';
-    ctx.font = '500 18px "Space Grotesk", monospace';
-    ctx.fillText(`NO. FS-2026-${ticketNo}`, W - 54, 64);
+    ctx.fillStyle = p.mutedColor;
+    ctx.font = '600 18px "Space Grotesk", monospace';
+    ctx.fillText(`${show.dateYear} ${show.dateShort} · NO. FS-${ticketNo}`, W - 56, 76);
     ctx.textAlign = 'left';
 
-    // Staggered italic Chinese title echoing the WeChat poster
-    ctx.fillStyle = p.titleColor;
-    ctx.font = 'italic 900 76px "Noto Sans SC", "PingFang SC", sans-serif';
-    ctx.fillText(show.titleLines[0] ?? '声浪', 58, 178);
-    ctx.fillText(show.titleLines[1] ?? '失重', 162, 256);
-    ctx.fillText(show.titleLines[2] ?? '乐园', 280, 334);
-
-    ctx.fillStyle = p.mutedColor;
-    ctx.font = '700 18px "Space Grotesk", sans-serif';
-    ctx.fillText(show.englishTitle.toUpperCase(), 58, 376);
-
-    // Monochrome photography window
-    const photoX = 56;
-    const photoY = 406;
-    const photoW = W - 112;
-    const photoH = 380;
-
+    // Signature looping single-stroke white soundwave ribbon from official poster
     ctx.save();
+    ctx.strokeStyle = p.ribbonColor;
+    ctx.lineWidth = 2.6;
+    ctx.lineCap = 'round';
     ctx.beginPath();
-    ctx.rect(photoX, photoY, photoW, photoH);
-    ctx.clip();
-    ctx.fillStyle = '#090B10';
-    ctx.fillRect(photoX, photoY, photoW, photoH);
-
-    if (heroImgRef.current) {
-      const img = heroImgRef.current;
-      const scale = Math.max(photoW / img.width, photoH / img.height);
-      const drawW = img.width * scale;
-      const drawH = img.height * scale;
-      const drawX = photoX + (photoW - drawW) / 2;
-      const drawY = photoY + (photoH - drawH) * 0.42;
-      ctx.filter = 'grayscale(100%) contrast(116%)';
-      ctx.drawImage(img, drawX, drawY, drawW, drawH);
-      ctx.filter = 'none';
-    }
-
-    // Subtle soundwave overlay inside photo bottom
-    ctx.strokeStyle = 'rgba(255,255,255,0.45)';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    for (let x = 0; x <= photoW; x += 6) {
-      const wave =
-        Math.sin(x * 0.032) * 14 + Math.cos(x * 0.015) * 8;
-      const y = photoY + photoH - 36 + wave;
-      if (x === 0) ctx.moveTo(photoX + x, y);
-      else ctx.lineTo(photoX + x, y);
-    }
+    ctx.moveTo(18, 360);
+    ctx.bezierCurveTo(175, 355, 285, 315, 326, 212);
+    ctx.bezierCurveTo(344, 166, 332, 128, 316, 152);
+    ctx.bezierCurveTo(298, 178, 316, 245, 382, 224);
+    ctx.bezierCurveTo(405, 216, 412, 192, 398, 212);
+    ctx.bezierCurveTo(388, 226, 428, 220, 498, 188);
+    ctx.bezierCurveTo(615, 134, 730, 148, W, 194);
     ctx.stroke();
     ctx.restore();
 
-    ctx.strokeStyle = p.cardBorder;
-    ctx.lineWidth = 2;
-    ctx.strokeRect(photoX, photoY, photoW, photoH);
+    // Right-aligned Poster Title Block (exact hierarchy from Page 1)
+    ctx.textAlign = 'right';
+    ctx.fillStyle = p.mutedColor;
+    ctx.font = '500 22px "Noto Sans SC", "PingFang SC", sans-serif';
+    ctx.fillText(show.dateText, W - 62, 344);
+    ctx.fillText(show.venueText, W - 62, 378);
 
-    // Perforated tear-line with circular side notches
-    const tearY = 838;
+    ctx.fillStyle = p.titleColor;
+    ctx.font = '900 58px "Noto Sans SC", "PingFang SC", sans-serif';
+    ctx.fillText(`『${show.fullTitle}』`, W - 54, 464);
+
+    ctx.font = '400 38px "Noto Serif SC", "Songti SC", serif';
+    ctx.fillText(show.subtitleLine, W - 62, 524);
+
+    ctx.font = '500 26px "Noto Serif SC", "Songti SC", serif';
+    ctx.fillStyle = p.mutedColor;
+    ctx.fillText(`From ${show.troupeName}`, W - 62, 586);
+
+    // Slogan band above tear line
+    ctx.strokeStyle = p.divider;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(66, 636);
+    ctx.lineTo(W - 62, 636);
+    ctx.stroke();
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = p.mutedColor;
+    ctx.font = '500 16px "Noto Sans SC", sans-serif';
+    ctx.fillText(`* * *   ${show.chaptersSummary}`, 66, 670);
+
+    ctx.textAlign = 'right';
+    ctx.font = '600 16px "Cormorant Garamond", Georgia, serif';
+    ctx.fillText(show.sloganLines[0], W - 62, 666);
+    ctx.fillText(show.sloganLines[1], W - 62, 688);
+    ctx.textAlign = 'left';
+
+    // Perforated ticket tear line with side notches
+    const tearY = 736;
     ctx.save();
     ctx.setLineDash([10, 10]);
     ctx.strokeStyle = p.divider;
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.moveTo(48, tearY);
-    ctx.lineTo(W - 48, tearY);
+    ctx.moveTo(46, tearY);
+    ctx.lineTo(W - 46, tearY);
     ctx.stroke();
     ctx.restore();
 
@@ -244,95 +256,124 @@ export function TicketGenerator({
     ctx.arc(W, tearY, 22, 0, Math.PI * 2);
     ctx.fill();
 
-    // Ticket details below tear-line
+    // Personal Pass Details: Audience ID + Signature + Highlight Track
     ctx.fillStyle = p.mutedColor;
-    ctx.font = '700 16px "Space Grotesk", sans-serif';
-    ctx.fillText('PASSENGER / 观演席位', 58, 888);
-    ctx.fillText('HIGHLIGHT TRACK / 本场心动曲目', 360, 888);
+    ctx.font = '700 15px "Space Grotesk", sans-serif';
+    ctx.fillText('AUDIENCE ID / 观演者', 66, 790);
 
     ctx.fillStyle = p.titleColor;
-    ctx.font = '700 30px "Noto Sans SC", "PingFang SC", sans-serif';
-    ctx.fillText((guestName.trim() || '失重旅人').slice(0, 10), 58, 932);
+    ctx.font = '700 34px "Noto Sans SC", "PingFang SC", sans-serif';
+    ctx.fillText((audienceId.trim() || '@失重旅人').slice(0, 16), 66, 836);
 
-    ctx.font = 'italic 700 28px "Noto Sans SC", "PingFang SC", sans-serif';
-    ctx.fillText(`《${selectedSong.title}》`, 356, 932);
-
+    // Personal Signature Pill
+    const sigText = signature.trim() || 'ESCAPE THE GRAVITY · DIVE INTO THE MUSIC';
     ctx.fillStyle = p.mutedColor;
-    ctx.font = '400 18px "Noto Sans SC", "PingFang SC", sans-serif';
-    ctx.fillText(
-      `演唱：${selectedSong.performers.slice(0, 4).join('、')}${
-        selectedSong.performers.length > 4 ? ' 等' : ''
-      }`,
-      360,
-      966,
-    );
-
-    // Quote box
-    ctx.fillStyle =
-      style === 'editorial'
-        ? 'rgba(0, 35, 178, 0.06)'
-        : 'rgba(255, 255, 255, 0.08)';
-    ctx.fillRect(58, 998, W - 116, 134);
-    ctx.fillStyle = style === 'klein' ? '#FFFFFF' : '#3B63FF';
-    ctx.fillRect(58, 998, 6, 134);
-
-    ctx.fillStyle = p.bodyColor;
-    ctx.font = '500 24px "Noto Serif SC", "Songti SC", serif';
-    const quoteText = `“${customQuote.trim() || selectedSong.goldenLine}”`;
-    const quoteLines = wrapCanvasText(ctx, quoteText, W - 168, 3);
-    quoteLines.forEach((line, idx) => {
-      ctx.fillText(line, 86, 1044 + idx * 36);
+    ctx.font = '500 19px "Noto Sans SC", "PingFang SC", sans-serif';
+    const sigLines = wrapCanvasText(ctx, `签名：${sigText}`, W - 136, 2);
+    sigLines.forEach((line, i) => {
+      ctx.fillText(line, 66, 876 + i * 28);
     });
 
-    // Footer: Date, Venue & Barcode
+    // Selected Track Row with poster-style fading gradient underline
+    const trackY = 958;
     ctx.fillStyle = p.mutedColor;
-    ctx.font = '700 16px "Space Grotesk", sans-serif';
-    ctx.fillText('DATE & VENUE', 58, 1184);
+    ctx.font = '700 15px "Space Grotesk", sans-serif';
+    ctx.fillText('HIGHLIGHT TRACK / 本场心动曲目', 66, trackY);
 
     ctx.fillStyle = p.titleColor;
-    ctx.font = '700 24px "Noto Sans SC", "PingFang SC", sans-serif';
-    ctx.fillText(`${show.dateText} · ${show.venueText}`, 58, 1222);
+    ctx.font = '700 30px "Noto Serif SC", "Songti SC", serif';
+    ctx.fillText(`《${selectedSong.title}》`, 62, trackY + 42);
 
     ctx.fillStyle = p.mutedColor;
-    ctx.font = '500 16px "Noto Sans SC", sans-serif';
-    ctx.fillText(`${show.troupeName} · ${show.seasonLabel}`, 58, 1258);
+    ctx.font = '400 18px "Noto Sans SC", sans-serif';
+    const perfLine = `演唱：${selectedSong.performers.slice(0, 4).join('、')}${
+      selectedSong.performers.length > 4 ? ' 等' : ''
+    }   ·   原唱：${selectedSong.credits.originalArtist}`;
+    ctx.fillText(perfLine.slice(0, 38), 66, trackY + 76);
 
-    // Deterministic editorial barcode on bottom right
+    const fadeLine = ctx.createLinearGradient(66, 0, W - 62, 0);
+    fadeLine.addColorStop(0, p.titleColor);
+    fadeLine.addColorStop(0.7, p.divider);
+    fadeLine.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = fadeLine;
+    ctx.fillRect(66, trackY + 92, W - 128, 1.5);
+
+    // Personal Message / Lyric Quote Box
+    const boxY = 1076;
+    ctx.fillStyle = p.quoteBg;
+    ctx.fillRect(66, boxY, W - 128, 138);
+    ctx.fillStyle = p.quoteBar;
+    ctx.fillRect(66, boxY, 5, 138);
+
+    ctx.fillStyle = p.mutedColor;
+    ctx.font = '600 14px "Space Grotesk", sans-serif';
+    ctx.fillText('NOTE / 留给今晚的一句话', 90, boxY + 28);
+
+    ctx.fillStyle = p.bodyColor;
+    ctx.font = '500 22px "Noto Serif SC", "Songti SC", serif';
+    const messageText = `“${customMessage.trim() || selectedSong.goldenLine}”`;
+    const quoteLines = wrapCanvasText(ctx, messageText, W - 180, 3);
+    quoteLines.forEach((line, idx) => {
+      ctx.fillText(line, 90, boxY + 66 + idx * 32);
+    });
+
+    // Bottom Footer & Barcode
+    ctx.fillStyle = p.mutedColor;
+    ctx.font = '700 14px "Space Grotesk", sans-serif';
+    ctx.fillText('WEIGHTLESS SOUNDWAVE PARADISE', 66, 1266);
+
+    ctx.fillStyle = p.titleColor;
+    ctx.font = '700 20px "Noto Sans SC", sans-serif';
+    ctx.fillText(`${show.dateText} · 学术楼 117`, 66, 1298);
+
+    ctx.fillStyle = p.mutedColor;
+    ctx.font = '400 15px "Noto Sans SC", sans-serif';
+    ctx.fillText(`${show.troupeName} · 电子场刊纪念票根`, 66, 1328);
+
     const barsX = W - 246;
-    const barsY = 1172;
+    const barsY = 1244;
     ctx.fillStyle = p.barcodeColor;
     const pattern = [4, 2, 6, 2, 3, 5, 2, 4, 2, 6, 3, 2, 5, 2, 4, 3, 6, 2, 3, 4];
     let cursor = barsX;
     pattern.forEach((width, i) => {
       if (i % 2 === 0) {
-        ctx.fillRect(cursor, barsY, width * 2.2, 68);
+        ctx.fillRect(cursor, barsY, width * 2.1, 62);
       }
-      cursor += width * 2.6 + 2;
+      cursor += width * 2.55 + 2;
     });
 
-    ctx.font = '500 14px "Space Grotesk", monospace';
-    ctx.fillText(`WSP-2026-${ticketNo}`, barsX, 1260);
+    ctx.font = '500 13px "Space Grotesk", monospace';
+    ctx.fillText(`WSP-2026-${ticketNo}`, barsX, 1326);
 
     try {
       setPreviewUrl(canvas.toDataURL('image/png'));
     } catch {
-      // Canvas export fallback
+      // Ignore canvas export failures
     }
-  }, [guestName, selectedSong, customQuote, style, ticketNo, imgReady, show]);
+  }, [
+    audienceId,
+    signature,
+    selectedSong,
+    customMessage,
+    style,
+    ticketNo,
+    show,
+  ]);
 
   const handleSongChange = (id: string) => {
     setSelectedSongId(id);
     const found = allSongs.find((s) => s.id === id);
     if (found) {
-      setCustomQuote(found.goldenLine);
+      setCustomMessage(found.goldenLine);
     }
   };
 
   const handleDownload = () => {
     if (!previewUrl) return;
+    const safeId = (audienceId.trim() || '四季观众').replace(/[\\/:*?"<>|]/g, '');
     const link = document.createElement('a');
     link.href = previewUrl;
-    link.download = `声浪失重乐园-纪念票根-${guestName.trim() || '四季观众'}.png`;
+    link.download = `声浪失重乐园-纪念票根-${safeId}.png`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -343,31 +384,45 @@ export function TicketGenerator({
       <div className="container">
         <div className="section-header">
           <div>
-            <p className="section-header__kicker">SOUVENIR PASS STUDIO</p>
-            <h2 className="section-header__title">领取你的「声浪失重」电子票根</h2>
+            <p className="section-header__kicker">PERSONALIZED SOUVENIR PASS</p>
+            <h2 className="section-header__title">定制你的「声浪失重」专属票根</h2>
             <p className="section-header__desc">
-              选一首今晚最打动你的曲目，写下昵称与心动歌词，实时生成专属克莱因蓝胶片纪念票根，保存相册留念或分享朋友圈。
+              填上你的观演 ID、个人签名与想留给今晚的一句话，实时生成与官方海报同款视觉的高清电子纪念票根，长按保存或一键下载分享。
             </p>
           </div>
           <span className="status-badge">
             <Sparkles size={13} />
-            <span>纯前端高清渲染 · 微信可长按保存</span>
+            <span>支持个人 ID · 签名 · 专属留言</span>
           </span>
         </div>
 
         <div className="ticket-grid">
           <div className="ticket-form-card">
-            <label className="field">
-              <span className="field__label">观演昵称 / 署名</span>
-              <input
-                type="text"
-                className="field__input"
-                maxLength={12}
-                value={guestName}
-                onChange={(e) => setGuestName(e.target.value)}
-                placeholder="例如：四季听众 / 你的名字"
-              />
-            </label>
+            <div className="field-row-2">
+              <label className="field">
+                <span className="field__label">你的 ID / 昵称</span>
+                <input
+                  type="text"
+                  className="field__input"
+                  maxLength={16}
+                  value={audienceId}
+                  onChange={(e) => setAudienceId(e.target.value)}
+                  placeholder="例如：@失重旅人 / 你的名字"
+                />
+              </label>
+
+              <label className="field">
+                <span className="field__label">个人签名 / 身份标签</span>
+                <input
+                  type="text"
+                  className="field__input"
+                  maxLength={28}
+                  value={signature}
+                  onChange={(e) => setSignature(e.target.value)}
+                  placeholder="例如：临港117前排听众 / 热爱音乐剧"
+                />
+              </label>
+            </div>
 
             <label className="field">
               <span className="field__label">今晚最心动曲目</span>
@@ -387,14 +442,14 @@ export function TicketGenerator({
             </label>
 
             <label className="field">
-              <span className="field__label">票面留念歌词 / 一句话心情</span>
+              <span className="field__label">留一句话 / 票面金句</span>
               <textarea
                 className="field__textarea"
                 rows={2}
-                maxLength={46}
-                value={customQuote}
-                onChange={(e) => setCustomQuote(e.target.value)}
-                placeholder="可直接使用推荐金句，或写下今晚的感受"
+                maxLength={54}
+                value={customMessage}
+                onChange={(e) => setCustomMessage(e.target.value)}
+                placeholder="默认带入所选曲目金句，也可以写下给演员或今晚的留言"
               />
             </label>
 
@@ -403,7 +458,7 @@ export function TicketGenerator({
               <div className="style-pills">
                 {(
                   [
-                    ['klein', '克莱因蓝'],
+                    ['poster', '失重雾蓝'],
                     ['obsidian', '暗夜剧场'],
                     ['editorial', '纸白画报'],
                   ] as const
@@ -422,7 +477,7 @@ export function TicketGenerator({
               </div>
             </div>
 
-            <div className="hero__cta-row" style={{ marginTop: 6 }}>
+            <div className="hero__cta-row" style={{ marginTop: 4 }}>
               <button
                 type="button"
                 className="btn btn--primary"

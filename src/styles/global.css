@@ -40,15 +40,18 @@ button {
   cursor: pointer;
 }
 
-/* Subtle silver-gelatin film grain overlay */
+/* Fine risograph grain overlay inspired by the official poster cover */
 .film-grain {
   pointer-events: none;
   position: fixed;
   inset: 0;
   z-index: 60;
-  opacity: 0.035;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.8) 0.5px, transparent 0.5px);
-  background-size: 4px 4px;
+  opacity: 0.045;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.9) 0.55px, transparent 0.55px),
+    radial-gradient(rgba(0, 21, 214, 0.45) 0.5px, transparent 0.5px);
+  background-size: 4px 4px, 6px 6px;
+  background-position: 0 0, 2px 2px;
   mix-blend-mode: overlay;
 }
 
@@ -66,7 +69,7 @@ button {
 }
 
 .container {
-  width: min(1040px, calc(100% - 32px));
+  width: min(1060px, calc(100% - 32px));
   margin-inline: auto;
 }
 
@@ -113,10 +116,10 @@ button {
   color: #fff;
   display: grid;
   place-items: center;
-  font-family: var(--font-mono);
-  font-weight: 700;
-  font-size: 11px;
-  letter-spacing: -0.04em;
+  font-family: var(--font-editorial-serif);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: -0.02em;
   flex-shrink: 0;
 }
 
@@ -140,7 +143,7 @@ button {
   font-family: var(--font-mono);
   font-size: 10px;
   color: var(--text-muted);
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -200,14 +203,14 @@ button {
 .top-progress__fill {
   height: 100%;
   width: 100%;
-  background: linear-gradient(90deg, var(--klein), var(--klein-bright));
+  background: linear-gradient(90deg, var(--klein), #89a2ff);
   transform-origin: left center;
   transform: scaleX(var(--scroll-progress));
   will-change: transform;
 }
 
 /* =========================================================
-   Weightless Parallax Backdrop (移步换景核心背景层)
+   Weightless Parallax Backdrop (移步换景 · 单线声浪失重背景)
    ========================================================= */
 .weightless-bg {
   position: fixed;
@@ -224,15 +227,15 @@ button {
     linear-gradient(to right, var(--backdrop-grid) 1px, transparent 1px),
     linear-gradient(to bottom, var(--backdrop-grid) 1px, transparent 1px);
   background-size: 72px 72px;
-  transform: translate3d(0, calc(var(--scroll-y) * -0.06), 0);
+  transform: translate3d(0, calc(var(--scroll-y) * -0.05), 0);
   will-change: transform;
 }
 
 .weightless-bg__orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(95px);
-  opacity: 0.5;
+  filter: blur(100px);
+  opacity: 0.56;
   transition:
     background 0.9s var(--ease-smooth),
     opacity 0.9s var(--ease-smooth);
@@ -240,45 +243,45 @@ button {
 }
 
 .weightless-bg__orb--primary {
-  width: min(68vw, 640px);
-  height: min(68vw, 640px);
-  top: -12vh;
-  right: -12vw;
-  background: radial-gradient(circle, rgba(0, 35, 178, 0.52), transparent 68%);
+  width: min(74vw, 720px);
+  height: min(74vw, 720px);
+  top: -16vh;
+  left: -14vw;
+  background: radial-gradient(circle, rgba(162, 182, 245, 0.36), rgba(0, 21, 214, 0.25) 48%, transparent 72%);
   transform: translate3d(
-    calc(var(--scroll-progress) * -80px),
-    calc(var(--scroll-y) * -0.14),
+    calc(var(--scroll-progress) * 90px),
+    calc(var(--scroll-y) * -0.12),
     0
   );
 }
 
 .weightless-bg__orb--secondary {
-  width: min(60vw, 560px);
-  height: min(60vw, 560px);
+  width: min(64vw, 600px);
+  height: min(64vw, 600px);
   bottom: -18vh;
-  left: -14vw;
-  background: radial-gradient(circle, rgba(51, 92, 255, 0.3), transparent 70%);
+  right: -12vw;
+  background: radial-gradient(circle, rgba(0, 21, 214, 0.52), transparent 70%);
   transform: translate3d(
-    calc(var(--scroll-progress) * 90px),
-    calc(var(--scroll-y) * -0.09),
+    calc(var(--scroll-progress) * -85px),
+    calc(var(--scroll-y) * -0.08),
     0
   );
 }
 
 .weightless-bg[data-mood='breeze'] .weightless-bg__orb--primary {
-  background: radial-gradient(circle, rgba(0, 56, 214, 0.42), transparent 68%);
+  background: radial-gradient(circle, rgba(112, 148, 255, 0.34), rgba(0, 21, 214, 0.28) 52%, transparent 72%);
 }
 
 .weightless-bg[data-mood='surge'] .weightless-bg__orb--primary {
-  background: radial-gradient(circle, rgba(35, 76, 255, 0.62), transparent 65%);
+  background: radial-gradient(circle, rgba(58, 96, 255, 0.5), rgba(0, 14, 160, 0.35) 55%, transparent 72%);
 }
 
 .weightless-bg[data-mood='finale'] .weightless-bg__orb--primary {
-  background: radial-gradient(circle, rgba(0, 35, 178, 0.7), transparent 68%);
+  background: radial-gradient(circle, rgba(196, 208, 255, 0.38), rgba(0, 21, 214, 0.45) 52%, transparent 72%);
 }
 
 :root[data-theme='editorial'] .weightless-bg__orb {
-  opacity: 0.16;
+  opacity: 0.24;
 }
 
 .weightless-bg__waves {
@@ -298,167 +301,208 @@ button {
   top: 96px;
   right: 14px;
   writing-mode: vertical-rl;
-  font-family: var(--font-mono);
-  font-size: 10px;
+  font-family: var(--font-editorial-serif);
+  font-size: 11px;
   letter-spacing: 0.32em;
   text-transform: uppercase;
   color: var(--text-muted);
-  opacity: 0.42;
+  opacity: 0.48;
   transform: translate3d(0, calc(var(--scroll-y) * -0.08), 0);
 }
 
-.weightless-bg__float-frame {
-  position: absolute;
-  border: 1px solid var(--border-klein);
-  opacity: 0.34;
-  will-change: transform;
-}
-
-.weightless-bg__float-frame--left {
-  width: 140px;
-  height: 220px;
-  left: max(2vw, 12px);
-  top: 38vh;
-  transform: translate3d(0, calc(var(--scroll-y) * -0.22), 0);
-}
-
-.weightless-bg__float-frame--right {
-  width: 96px;
-  height: 96px;
-  right: max(4vw, 24px);
-  top: 72vh;
-  background: var(--klein-tint);
-  transform: translate3d(0, calc(var(--scroll-y) * -0.3), 0);
-}
-
 /* =========================================================
-   Hero Poster (致敬公众号克莱因蓝框 × 阶梯斜体 × 视差窗口)
+   Hero Poster (精准致敬 12.17 最终版海报封面 + 多层失重视差)
    ========================================================= */
 .hero {
   position: relative;
-  padding: 88px 0 48px;
+  padding: 86px 0 48px;
 }
 
-.hero__poster-stage {
+.poster-canvas {
   position: relative;
-  width: min(820px, 100%);
+  width: min(760px, 100%);
   margin-inline: auto;
-  padding: clamp(18px, 3vw, 34px);
-  overflow: hidden;
-  border: 1px solid var(--border-subtle);
-  background: #0a0a0d;
-  box-shadow: var(--shadow-elevated);
-}
-
-.hero__outer-photo {
-  position: absolute;
-  inset: -12% 0;
-  width: 100%;
-  height: 124%;
-  object-fit: cover;
-  filter: grayscale(100%) contrast(1.12) brightness(0.46);
-  transform: translate3d(0, calc(var(--scroll-y) * 0.14), 0) scale(1.04);
-  will-change: transform;
-}
-
-.hero__klein-card {
-  position: relative;
-  z-index: 2;
-  width: min(560px, 92%);
-  margin: clamp(12px, 3vw, 28px) auto;
-  background: var(--klein);
+  aspect-ratio: 3 / 4.05;
+  min-height: 540px;
+  max-height: 860px;
+  background:
+    radial-gradient(ellipse 92% 70% at 8% 6%, #e7ecf7 0%, #c6d0ea 22%, #6d84d8 44%, #0015d6 68%, #0010b8 100%);
   color: #ffffff;
-  padding: clamp(24px, 4.5vw, 44px) clamp(20px, 4vw, 36px) clamp(20px, 3vw, 30px);
-  box-shadow: 0 28px 64px rgba(0, 10, 56, 0.55);
-  transform: translate3d(0, calc(var(--scroll-y) * -0.06), 0);
-  will-change: transform;
-}
-
-.hero__eyebrow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.78);
-  margin-bottom: 18px;
-}
-
-.hero__title-stair {
-  margin: 0 0 22px;
-  font-family: var(--font-sans);
-  font-weight: 900;
-  font-style: italic;
-  font-size: clamp(44px, 9vw, 72px);
-  line-height: 1.04;
-  letter-spacing: 0.04em;
+  overflow: hidden;
+  padding: clamp(22px, 4vw, 44px);
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  justify-content: space-between;
+  box-shadow: var(--shadow-elevated);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  isolation: isolate;
 }
 
-.hero__title-line {
-  display: block;
+/* Stippled atmospheric mist texture layer matching poster Page 1 */
+.poster-canvas__mist {
+  position: absolute;
+  inset: -12% -8%;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 72% 46% at 24% 18%, rgba(255, 255, 255, 0.52) 0%, rgba(190, 204, 240, 0.18) 50%, transparent 74%),
+    radial-gradient(circle at 78% 12%, rgba(220, 228, 250, 0.26) 0%, transparent 45%);
+  filter: contrast(1.06);
+  transform: translate3d(0, calc(var(--scroll-y) * 0.12), 0);
   will-change: transform;
 }
 
-.hero__title-line:nth-child(1) {
-  padding-left: 0;
+.poster-canvas__grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.24;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.85) 0.65px, transparent 0.65px),
+    radial-gradient(rgba(0, 14, 150, 0.55) 0.65px, transparent 0.65px);
+  background-size: 5px 5px, 7px 7px;
+  background-position: 0 0, 2px 3px;
+  mix-blend-mode: soft-light;
 }
 
-.hero__title-line:nth-child(2) {
-  padding-left: clamp(32px, 11vw, 96px);
+/* Iconic single-stroke looping ribbon curve from official poster */
+.poster-canvas__ribbon {
+  position: absolute;
+  left: -4%;
+  top: 12%;
+  width: 108%;
+  height: 44%;
+  pointer-events: none;
+  z-index: 3;
+  transform: translate3d(0, calc(var(--scroll-y) * -0.09), 0);
+  will-change: transform;
 }
 
-.hero__title-line:nth-child(3) {
-  padding-left: clamp(68px, 22vw, 194px);
-}
-
-.hero__inner-window {
+.poster-canvas__top {
   position: relative;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: #06070a;
+  z-index: 4;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
 }
 
-.hero__inner-photo {
-  width: 100%;
-  height: 126%;
-  object-fit: cover;
-  margin-top: -13%;
-  filter: grayscale(100%) contrast(1.16);
-  transform: translate3d(0, calc(var(--scroll-y) * -0.11), 0);
+.poster-canvas__troupe {
+  font-family: var(--font-display);
+  font-size: clamp(13px, 2vw, 16px);
+  font-weight: 700;
+  color: #16268a;
+  letter-spacing: 0.08em;
+}
+
+.poster-canvas__date {
+  text-align: right;
+  font-family: var(--font-editorial-serif);
+  font-size: clamp(14px, 2.2vw, 18px);
+  line-height: 1.25;
+  color: rgba(255, 255, 255, 0.92);
+  letter-spacing: 0.06em;
+}
+
+.poster-canvas__vertical-rail {
+  position: absolute;
+  left: clamp(22px, 4vw, 44px);
+  top: clamp(74px, 12vw, 114px);
+  z-index: 4;
+  writing-mode: vertical-rl;
+  font-family: var(--font-editorial-serif);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  color: rgba(26, 44, 150, 0.82);
+  transform: translate3d(0, calc(var(--scroll-y) * -0.06), 0);
+}
+
+.poster-canvas__center {
+  position: relative;
+  z-index: 4;
+  margin-top: auto;
+  margin-bottom: clamp(26px, 5vw, 52px);
+  text-align: right;
+  transform: translate3d(0, calc(var(--scroll-y) * -0.05), 0);
   will-change: transform;
 }
 
-.hero__en-caption {
-  margin: 18px 0 0;
-  text-align: center;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-weight: 700;
+.poster-canvas__schedule {
+  margin: 0 0 18px;
+  font-size: clamp(13px, 2.2vw, 17px);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.92);
+  letter-spacing: 0.04em;
+}
+
+.poster-canvas__title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 900;
+  font-size: clamp(32px, 6.8vw, 56px);
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  text-shadow: 0 6px 28px rgba(0, 10, 90, 0.28);
+}
+
+.poster-canvas__subtitle {
+  margin: 10px 0 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(24px, 4.8vw, 42px);
   letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.poster-canvas__from {
+  margin: clamp(28px, 5vw, 52px) 0 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(22px, 4.2vw, 36px);
+  letter-spacing: 0.08em;
   color: #ffffff;
 }
 
-.hero__manifesto {
-  margin: 16px auto 0;
-  max-width: 720px;
-  text-align: center;
-  font-family: var(--font-mono);
-  font-size: 11px;
+.poster-canvas__footer {
+  position: relative;
+  z-index: 4;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.65);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.poster-canvas__chapters {
+  font-size: clamp(11px, 1.8vw, 13px);
   line-height: 1.6;
-  letter-spacing: 0.04em;
-  color: var(--text-muted);
+  color: rgba(255, 255, 255, 0.88);
+  letter-spacing: 0.1em;
+}
+
+.poster-canvas__stars {
+  display: block;
+  font-family: var(--font-mono);
+  letter-spacing: 0.22em;
+  opacity: 0.9;
+  margin-bottom: 2px;
+}
+
+.poster-canvas__slogan {
+  text-align: right;
+  font-family: var(--font-editorial-serif);
+  font-size: clamp(11px, 1.9vw, 14px);
+  line-height: 1.45;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .hero__ticket-strip {
-  margin: 28px auto 0;
-  max-width: 820px;
+  margin: 26px auto 0;
+  max-width: 760px;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   border: 1px solid var(--border-subtle);
@@ -466,7 +510,7 @@ button {
 }
 
 .hero__ticket-cell {
-  padding: 16px 18px;
+  padding: 15px 18px;
   border-right: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
@@ -486,14 +530,14 @@ button {
 }
 
 .hero__ticket-val {
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 700;
   color: var(--text-primary);
 }
 
 .hero__intro-grid {
-  margin: 44px auto 0;
-  max-width: 820px;
+  margin: 40px auto 0;
+  max-width: 860px;
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
   gap: 28px;
@@ -508,10 +552,6 @@ button {
 
 .hero__intro-copy p {
   margin: 0 0 14px;
-}
-
-.hero__intro-copy strong {
-  color: var(--text-primary);
 }
 
 .hero__cta-row {
@@ -564,7 +604,7 @@ button {
   background: var(--klein-tint);
 }
 
-/* Staggered 4-Act Editorial Index (呼应推文开篇左右错落四篇章缩略图) */
+/* Staggered 4-Act Editorial Index */
 .hero__act-steps {
   display: flex;
   flex-direction: column;
@@ -579,7 +619,7 @@ button {
   padding: 12px 14px;
   background: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
-  border-top: 3px solid var(--klein);
+  border-left: 5px solid var(--klein);
   text-decoration: none;
   color: inherit;
   transition:
@@ -589,11 +629,11 @@ button {
 }
 
 .act-step-link:nth-child(even) {
-  margin-left: 24px;
+  margin-left: 22px;
 }
 
 .act-step-link:nth-child(odd) {
-  margin-right: 24px;
+  margin-right: 22px;
 }
 
 .act-step-link:hover {
@@ -603,17 +643,18 @@ button {
 }
 
 .act-step-link__num {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
+  font-family: var(--font-editorial-serif);
+  font-size: 12px;
+  font-weight: 600;
   color: var(--klein-bright);
   letter-spacing: 0.14em;
 }
 
 .act-step-link__title {
-  font-size: 13px;
-  font-weight: 700;
-  font-style: italic;
+  font-family: var(--font-calligraphy);
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
 }
 
 .act-step-link__count {
@@ -623,7 +664,7 @@ button {
 }
 
 /* =========================================================
-   Act Section — 移步换景四幕篇章
+   Act Section — 移步换景四幕篇章（还原海报 P2-P5 暗脊钴蓝装帧 + 菱星竖线）
    ========================================================= */
 .act-section {
   position: relative;
@@ -633,11 +674,11 @@ button {
 
 .act-section__ghost {
   position: absolute;
-  top: 24px;
+  top: 20px;
   right: max(3vw, 16px);
-  font-family: var(--font-mono);
-  font-weight: 700;
-  font-size: clamp(110px, 22vw, 220px);
+  font-family: var(--font-editorial-serif);
+  font-weight: 600;
+  font-size: clamp(120px, 22vw, 230px);
   line-height: 0.85;
   color: var(--ghost-num);
   user-select: none;
@@ -651,40 +692,15 @@ button {
   left: max(3vw, 16px);
 }
 
-.act-banner {
-  background: var(--klein);
-  color: #ffffff;
-  padding: 13px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 24px;
-}
-
-.act-banner__title {
-  margin: 0;
-  font-size: clamp(16px, 2.8vw, 21px);
-  font-weight: 700;
-  letter-spacing: 0.06em;
-}
-
-.act-banner__roman {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.22em;
-  opacity: 0.78;
-}
-
 .act-layout {
   display: grid;
-  grid-template-columns: 0.92fr 1.08fr;
-  gap: clamp(20px, 4vw, 40px);
+  grid-template-columns: 0.86fr 1.14fr;
+  gap: clamp(20px, 4vw, 38px);
   align-items: start;
 }
 
 .act-section--reverse .act-layout {
-  grid-template-columns: 1.08fr 0.92fr;
+  grid-template-columns: 1.14fr 0.86fr;
 }
 
 .act-section--reverse .act-visual-col {
@@ -703,9 +719,9 @@ button {
 
 .parallax-frame {
   position: relative;
-  border-top: 6px solid var(--klein);
-  border-bottom: 6px solid var(--klein);
-  background: #090a0e;
+  border-top: 5px solid var(--klein);
+  border-bottom: 5px solid var(--klein);
+  background: #080a12;
   overflow: hidden;
   box-shadow: var(--shadow-elevated);
   transform: translate3d(0, calc(var(--act-progress) * -22px), 0);
@@ -750,50 +766,129 @@ button {
   color: var(--text-secondary);
 }
 
-/* Klein Blue Playlist Panel (还原推文 Playlist 蓝底白字歌单视觉) */
+/* Poster-faithful Cobalt Programme Booklet Card (左暗脊 + 菱形星标竖线 + 渐隐白底线) */
 .playlist-panel {
   background: var(--bg-playlist);
   color: var(--text-on-klein);
-  padding: clamp(22px, 3.6vw, 34px) clamp(18px, 3vw, 30px);
-  box-shadow: 0 24px 60px rgba(0, 20, 100, 0.32);
+  border-left: 16px solid var(--bg-playlist-spine);
+  padding: clamp(22px, 3.6vw, 34px) clamp(18px, 3vw, 32px);
+  box-shadow: 0 26px 64px rgba(0, 14, 110, 0.36);
   position: relative;
+  overflow: hidden;
 }
 
-.playlist-panel__head {
+.playlist-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.playlist-panel__signature {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  padding-bottom: 16px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
-  margin-bottom: 8px;
+  margin-bottom: 16px;
+  font-family: var(--font-editorial-serif);
+  font-style: italic;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.72);
 }
 
-.playlist-panel__label {
-  font-family: var(--font-mono);
-  font-size: clamp(22px, 3.6vw, 30px);
-  font-weight: 700;
-  letter-spacing: 0.04em;
+.poster-part-header {
+  display: flex;
+  align-items: stretch;
+  gap: 18px;
+  margin-bottom: 26px;
+}
+
+.poster-part-header__part {
+  font-family: var(--font-editorial-serif);
+  font-size: clamp(34px, 5vw, 48px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+/* Vertical white line with diamond finial from official poster */
+.poster-part-header__divider {
+  position: relative;
+  width: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 6px;
+  flex-shrink: 0;
+}
+
+.poster-part-header__diamond {
+  width: 6px;
+  height: 6px;
+  border: 1.5px solid #ffffff;
+  transform: rotate(45deg);
+  flex-shrink: 0;
+}
+
+.poster-part-header__line {
+  width: 1.5px;
+  flex: 1;
+  min-height: 64px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.4));
+}
+
+.poster-part-header__titles {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
   margin: 0;
 }
 
-.playlist-panel__hint {
-  font-size: 11px;
-  color: var(--text-on-klein-muted);
-  letter-spacing: 0.04em;
+.poster-part-header__line1,
+.poster-part-header__line2 {
+  font-family: var(--font-calligraphy);
+  font-size: clamp(26px, 4.4vw, 38px);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0.1em;
+  color: #ffffff;
+}
+
+.poster-part-header__line2 {
+  padding-left: clamp(18px, 3vw, 34px);
 }
 
 .song-list {
   list-style: none;
   margin: 0;
   padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .song-row {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  position: relative;
 }
 
-.song-row:last-child {
-  border-bottom: none;
+/* Signature left-to-right gradient fading underline from poster Pages 2-5 */
+.song-row::after {
+  content: '';
+  display: block;
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(255, 255, 255, 0.32) 64%,
+    rgba(255, 255, 255, 0) 100%
+  );
 }
 
 .song-row__btn {
@@ -801,11 +896,11 @@ button {
   text-align: left;
   background: transparent;
   border: none;
-  padding: 18px 10px;
+  padding: 16px 10px 14px;
   color: inherit;
   display: grid;
-  grid-template-columns: 44px 1fr auto;
-  gap: 14px;
+  grid-template-columns: 42px 1fr auto;
+  gap: 12px;
   align-items: start;
   border-radius: var(--radius-xs);
   transition:
@@ -819,12 +914,10 @@ button {
 }
 
 .song-row__num {
-  font-family: var(--font-mono);
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 1.1;
-  padding-right: 12px;
-  border-right: 1px solid rgba(255, 255, 255, 0.35);
+  font-family: var(--font-editorial-serif);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.05;
   color: rgba(255, 255, 255, 0.92);
 }
 
@@ -832,19 +925,28 @@ button {
   min-width: 0;
 }
 
-.song-row__title-line {
+.song-row__top-row {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin-bottom: 5px;
+}
+
+.song-row__title-wrap {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
   gap: 8px;
-  margin-bottom: 6px;
 }
 
 .song-row__title {
-  font-size: 17px;
-  font-weight: 700;
-  font-style: italic;
-  letter-spacing: 0.02em;
+  font-family: var(--font-calligraphy);
+  font-size: 23px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
 }
 
 .song-row__orig {
@@ -854,17 +956,18 @@ button {
 }
 
 .song-row__performers {
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.92);
-  margin-bottom: 6px;
-  line-height: 1.5;
+  font-family: var(--font-calligraphy);
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.95);
+  line-height: 1.4;
 }
 
 .song-row__intro {
   font-size: 12px;
   line-height: 1.65;
   color: var(--text-on-klein-muted);
-  margin: 0;
+  margin: 4px 0 0;
 }
 
 .song-row__action {
@@ -872,7 +975,7 @@ button {
   flex-direction: column;
   align-items: flex-end;
   gap: 6px;
-  padding-top: 2px;
+  padding-top: 4px;
 }
 
 .lyric-chip {
@@ -895,7 +998,7 @@ button {
   position: fixed;
   inset: 0;
   z-index: 80;
-  background: rgba(3, 5, 10, 0.76);
+  background: rgba(3, 5, 14, 0.78);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   display: flex;
@@ -944,10 +1047,11 @@ button {
 
 .drawer-header__title {
   margin: 0;
-  font-size: clamp(22px, 4vw, 28px);
-  font-weight: 900;
-  font-style: italic;
+  font-family: var(--font-calligraphy);
+  font-size: clamp(28px, 5vw, 36px);
+  font-weight: 400;
   line-height: 1.2;
+  letter-spacing: 0.04em;
 }
 
 .drawer-header__sub {
@@ -1143,7 +1247,7 @@ button {
   margin: 6px 0 0;
   font-size: 14px;
   color: var(--text-secondary);
-  max-width: 560px;
+  max-width: 580px;
 }
 
 .ticket-grid {
@@ -1159,7 +1263,13 @@ button {
   padding: 24px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
+}
+
+.field-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
 }
 
 .field {
@@ -1225,9 +1335,9 @@ button {
 }
 
 .ticket-preview-frame {
-  width: min(380px, 100%);
+  width: min(390px, 100%);
   border: 1px solid var(--border-subtle);
-  background: #08090e;
+  background: #060812;
   box-shadow: var(--shadow-elevated);
   overflow: hidden;
 }
@@ -1246,7 +1356,7 @@ button {
 }
 
 /* =========================================================
-   Wishlist Section (心愿歌单 — 本地体验 + 预留云端同步接口)
+   Wishlist Section (心愿歌单 & 观众个人留言)
    ========================================================= */
 .status-badge {
   display: inline-flex;
@@ -1263,7 +1373,7 @@ button {
 
 .wishlist-grid {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
+  grid-template-columns: 0.92fr 1.08fr;
   gap: 24px;
   align-items: start;
 }
@@ -1276,7 +1386,7 @@ button {
 
 .wish-card {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 14px;
   padding: 16px 18px;
@@ -1290,12 +1400,13 @@ button {
 }
 
 .wish-card__rank {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-weight: 700;
+  font-family: var(--font-editorial-serif);
+  font-size: 16px;
+  font-weight: 600;
   color: var(--klein-bright);
   width: 24px;
   flex-shrink: 0;
+  padding-top: 2px;
 }
 
 .wish-card__info {
@@ -1317,10 +1428,24 @@ button {
 }
 
 .wish-card__note {
-  margin: 0;
-  font-size: 12px;
+  margin: 0 0 6px;
+  font-size: 12.5px;
   color: var(--text-secondary);
-  line-height: 1.5;
+  line-height: 1.55;
+}
+
+.wish-card__author {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.wish-card__author-id {
+  color: var(--klein-bright);
+  font-weight: 600;
 }
 
 .vote-btn {
@@ -1362,7 +1487,7 @@ button {
   border-top: 4px solid var(--klein);
   overflow: hidden;
   aspect-ratio: 4 / 3;
-  background: #0a0b0f;
+  background: #080a12;
 }
 
 .triptych__item img {
@@ -1373,7 +1498,9 @@ button {
 }
 
 .credits-frame {
-  background: var(--klein);
+  background:
+    radial-gradient(ellipse 85% 65% at 10% 8%, rgba(215, 224, 246, 0.42), transparent 55%),
+    var(--klein);
   padding: clamp(22px, 4vw, 44px);
 }
 
@@ -1381,7 +1508,7 @@ button {
   position: relative;
   padding: clamp(18px, 3.6vw, 36px);
   overflow: hidden;
-  background: #101218;
+  background: #0d101c;
 }
 
 .credits-frame__bg {
@@ -1396,7 +1523,7 @@ button {
 .credits-frame__black-card {
   position: relative;
   z-index: 2;
-  background: #050608;
+  background: #050710;
   color: #f4f6ff;
   padding: clamp(26px, 4vw, 42px) 24px;
   text-align: center;
@@ -1577,14 +1704,13 @@ button {
   }
 
   .act-step-link:nth-child(even) {
-    margin-left: 14px;
+    margin-left: 12px;
   }
 
   .act-step-link:nth-child(odd) {
-    margin-right: 14px;
+    margin-right: 12px;
   }
 
-  .weightless-bg__float-frame,
   .weightless-bg__rail {
     display: none;
   }
@@ -1595,14 +1721,26 @@ button {
     display: none;
   }
 
+  .field-row-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .playlist-panel {
+    border-left-width: 10px;
+  }
+
   .song-row__btn {
-    grid-template-columns: 36px 1fr;
+    grid-template-columns: 34px 1fr;
   }
 
   .song-row__action {
     grid-column: 2;
     align-items: flex-start;
     padding-top: 6px;
+  }
+
+  .poster-canvas {
+    min-height: 490px;
   }
 
   .triptych {
@@ -1617,11 +1755,11 @@ button {
 
   .weightless-bg__grid,
   .weightless-bg__orb,
-  .weightless-bg__float-frame,
   .weightless-bg__rail,
-  .hero__outer-photo,
-  .hero__klein-card,
-  .hero__inner-photo,
+  .poster-canvas__mist,
+  .poster-canvas__ribbon,
+  .poster-canvas__center,
+  .poster-canvas__vertical-rail,
   .parallax-frame,
   .parallax-frame__img,
   .act-section__ghost {

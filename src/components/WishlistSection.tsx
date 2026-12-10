@@ -11,6 +11,8 @@ export function WishlistSection({ showSlug }: WishlistSectionProps) {
   const [entries, setEntries] = useState<WishlistEntry[]>([]);
   const [songTitle, setSongTitle] = useState('');
   const [artist, setArtist] = useState('');
+  const [authorId, setAuthorId] = useState('');
+  const [authorSignature, setAuthorSignature] = useState('');
   const [note, setNote] = useState('');
   const [feedback, setFeedback] = useState('');
 
@@ -26,13 +28,15 @@ export function WishlistSection({ showSlug }: WishlistSectionProps) {
       songTitle,
       artist,
       note,
+      authorId,
+      authorSignature,
     });
     setEntries(updated);
     setSongTitle('');
     setArtist('');
     setNote('');
-    setFeedback('已加入你的心愿歌单！高票曲目将成为下期展演重要参考。');
-    window.setTimeout(() => setFeedback(''), 3500);
+    setFeedback('已收录进心愿歌单！高票曲目将成为校四季音乐剧团下期展演重要参考。');
+    window.setTimeout(() => setFeedback(''), 3600);
   };
 
   const handleVote = async (id: string) => {
@@ -45,10 +49,10 @@ export function WishlistSection({ showSlug }: WishlistSectionProps) {
       <div className="container">
         <div className="section-header">
           <div>
-            <p className="section-header__kicker">NEXT SEASON WISHLIST</p>
-            <h2 className="section-header__title">下期展演 · 心愿歌单</h2>
+            <p className="section-header__kicker">NEXT SEASON WISHLIST & GUESTBOOK</p>
+            <h2 className="section-header__title">下期展演 · 心愿歌单与观众留声</h2>
             <p className="section-header__desc">
-              下一季四季音乐剧团的舞台，你最想听见哪一首歌？写下你的心愿曲目或为喜欢的提案投票，人气高的曲目有机会登上我们的下一场演出！
+              下一季校四季音乐剧团的舞台，你最想听见哪一首歌？留下你的 ID、签名与想说的话，或为喜欢的提案投票，高票曲目有机会登上我们的下一场演出！
             </p>
           </div>
 
@@ -64,40 +68,68 @@ export function WishlistSection({ showSlug }: WishlistSectionProps) {
 
         <div className="wishlist-grid">
           <form className="ticket-form-card" onSubmit={handleSubmit}>
-            <label className="field">
-              <span className="field__label">想听的歌名 *</span>
-              <input
-                type="text"
-                className="field__input"
-                required
-                maxLength={40}
-                value={songTitle}
-                onChange={(e) => setSongTitle(e.target.value)}
-                placeholder="例如：Shallow / 萱草花 / Defying Gravity"
-              />
-            </label>
+            <div className="field-row-2">
+              <label className="field">
+                <span className="field__label">想听的歌名 *</span>
+                <input
+                  type="text"
+                  className="field__input"
+                  required
+                  maxLength={40}
+                  value={songTitle}
+                  onChange={(e) => setSongTitle(e.target.value)}
+                  placeholder="例如：Shallow / 萱草花"
+                />
+              </label>
+
+              <label className="field">
+                <span className="field__label">原唱 / 剧目出处</span>
+                <input
+                  type="text"
+                  className="field__input"
+                  maxLength={40}
+                  value={artist}
+                  onChange={(e) => setArtist(e.target.value)}
+                  placeholder="例如：Lady Gaga / 《Wicked》"
+                />
+              </label>
+            </div>
+
+            <div className="field-row-2">
+              <label className="field">
+                <span className="field__label">你的 ID / 昵称（选填）</span>
+                <input
+                  type="text"
+                  className="field__input"
+                  maxLength={20}
+                  value={authorId}
+                  onChange={(e) => setAuthorId(e.target.value)}
+                  placeholder="例如：@临港听众"
+                />
+              </label>
+
+              <label className="field">
+                <span className="field__label">个人签名（选填）</span>
+                <input
+                  type="text"
+                  className="field__input"
+                  maxLength={30}
+                  value={authorSignature}
+                  onChange={(e) => setAuthorSignature(e.target.value)}
+                  placeholder="例如：为舞台欢呼的人"
+                />
+              </label>
+            </div>
 
             <label className="field">
-              <span className="field__label">原唱歌手 / 音乐剧出处</span>
-              <input
-                type="text"
-                className="field__input"
-                maxLength={40}
-                value={artist}
-                onChange={(e) => setArtist(e.target.value)}
-                placeholder="例如：Lady Gaga / 《Wicked》"
-              />
-            </label>
-
-            <label className="field">
-              <span className="field__label">推荐理由（选填）</span>
+              <span className="field__label">留一句话 / 推荐理由（选填）</span>
               <textarea
                 className="field__textarea"
                 rows={2}
                 maxLength={80}
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
-                placeholder="想听独唱还是大合唱？写下你的期待"
+                placeholder="想听独唱还是大合唱？或者写一句给演员的话"
               />
             </label>
 
@@ -132,6 +164,18 @@ export function WishlistSection({ showSlug }: WishlistSectionProps) {
                   </h3>
                   {item.note ? (
                     <p className="wish-card__note">{item.note}</p>
+                  ) : null}
+                  {item.authorId || item.authorSignature ? (
+                    <div className="wish-card__author">
+                      {item.authorId ? (
+                        <span className="wish-card__author-id">
+                          {item.authorId}
+                        </span>
+                      ) : null}
+                      {item.authorSignature ? (
+                        <span>· {item.authorSignature}</span>
+                      ) : null}
+                    </div>
                   ) : null}
                 </div>
                 <button

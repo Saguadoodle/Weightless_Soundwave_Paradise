@@ -5,8 +5,8 @@ interface WeightlessBackdropProps {
 }
 
 /**
- * Multi-layer parallax backdrop creating the "移步换景" (scenery changes as you step)
- * weightless soundwave experience. Driven purely by GPU transforms & CSS variables.
+ * Multi-layer parallax backdrop inspired by the official poster's misty cobalt wash
+ * and single-stroke looping silver-white soundwave ribbon.
  */
 export function WeightlessBackdrop({ mood }: WeightlessBackdropProps) {
   return (
@@ -15,11 +15,8 @@ export function WeightlessBackdrop({ mood }: WeightlessBackdropProps) {
       <div className="weightless-bg__orb weightless-bg__orb--primary" />
       <div className="weightless-bg__orb weightless-bg__orb--secondary" />
 
-      <div className="weightless-bg__float-frame weightless-bg__float-frame--left" />
-      <div className="weightless-bg__float-frame weightless-bg__float-frame--right" />
-
       <div className="weightless-bg__rail">
-        WEIGHTLESS SOUNDWAVE PARADISE · FOUR SEASONS MUSICAL THEATRE · 2026
+        / FOUR SEASONS / ESCAPE THE GRAVITY · DIVE INTO THE MUSIC · 2026
       </div>
 
       <svg
@@ -27,24 +24,19 @@ export function WeightlessBackdrop({ mood }: WeightlessBackdropProps) {
         viewBox="0 0 1440 900"
         preserveAspectRatio="none"
       >
+        {/* Echo of official poster's looping single-stroke ribbon drifting slowly */}
         <g
           className="weightless-bg__wave-layer"
           style={{
-            transform: 'translate3d(0, calc(var(--scroll-y) * -0.05), 0)',
+            transform: 'translate3d(0, calc(var(--scroll-y) * -0.06), 0)',
           }}
         >
           <path
-            d="M-80 260 C 220 180, 480 340, 780 240 C 1060 150, 1280 290, 1540 210"
+            d="M-60 320 C 210 315, 430 285, 520 175 C 552 135, 534 98, 514 134 C 492 174, 540 238, 622 208 C 655 196, 668 172, 650 185 C 634 196, 662 212, 742 184 C 950 112, 1210 156, 1520 218"
             fill="none"
             stroke="currentColor"
-            strokeWidth="1.2"
-          />
-          <path
-            d="M-80 295 C 240 225, 510 380, 810 275 C 1090 190, 1290 320, 1540 250"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="0.9"
-            opacity="0.7"
+            strokeWidth="1.4"
+            strokeLinecap="round"
           />
         </g>
 
@@ -55,18 +47,18 @@ export function WeightlessBackdrop({ mood }: WeightlessBackdropProps) {
           }}
         >
           <path
-            d="M-80 620 C 260 510, 560 720, 880 590 C 1140 480, 1320 650, 1540 560"
+            d="M-80 650 C 260 545, 580 740, 890 610 C 1150 500, 1320 660, 1540 570"
             fill="none"
             stroke="currentColor"
-            strokeWidth="1.3"
-            opacity="0.85"
+            strokeWidth="1.1"
+            opacity="0.72"
           />
           <path
-            d="M-80 660 C 290 555, 590 760, 910 630 C 1170 520, 1330 690, 1540 600"
+            d="M-80 692 C 290 595, 610 780, 920 652 C 1180 545, 1340 700, 1540 616"
             fill="none"
             stroke="currentColor"
-            strokeWidth="0.8"
-            opacity="0.55"
+            strokeWidth="0.75"
+            opacity="0.48"
           />
         </g>
       </svg>

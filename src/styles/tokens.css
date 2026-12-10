@@ -1,11 +1,14 @@
 :root {
-  --klein: #0023b2;
-  --klein-deep: #001882;
-  --klein-bright: #335cff;
-  --klein-glow: rgba(0, 35, 178, 0.42);
-  --klein-tint: rgba(51, 92, 255, 0.14);
+  --klein: #0015d6;
+  --klein-deep: #000ea0;
+  --klein-bright: #4568ff;
+  --klein-mist: #d9dfee;
+  --klein-glow: rgba(0, 21, 214, 0.44);
+  --klein-tint: rgba(69, 104, 255, 0.14);
 
   --font-display: 'Noto Serif SC', 'Songti SC', Georgia, serif;
+  --font-calligraphy: 'Ma Shan Zheng', 'Noto Serif SC', 'Kaiti SC', cursive, serif;
+  --font-editorial-serif: 'Cormorant Garamond', 'Noto Serif SC', Georgia, serif;
   --font-sans: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
   --font-mono: 'Space Grotesk', ui-monospace, SFMono-Regular, Menlo, monospace;
 
@@ -21,56 +24,58 @@
   --scroll-progress: 0;
 }
 
-/* 剧场暗场护眼模式（默认，适合黑暗礼堂观演不晃眼） */
+/* 剧场暗场护眼模式（默认：低眩光深夜钴蓝底，适合礼堂熄灯观演） */
 :root[data-theme='theater'] {
-  --bg-canvas: #07080d;
-  --bg-elevated: #0e1019;
-  --bg-card: #121521;
-  --bg-card-hover: #171b2b;
-  --bg-glass: rgba(9, 11, 18, 0.82);
-  --bg-playlist: #0023b2;
+  --bg-canvas: #050712;
+  --bg-elevated: #0b0e1e;
+  --bg-card: #101428;
+  --bg-card-hover: #151b35;
+  --bg-glass: rgba(7, 10, 24, 0.84);
+  --bg-playlist: #0015d6;
+  --bg-playlist-spine: #06070d;
   --bg-playlist-row-hover: rgba(255, 255, 255, 0.1);
 
-  --text-primary: #eceef6;
-  --text-secondary: #a2a9be;
-  --text-muted: #6c7389;
-  --text-on-klein: #f5f7ff;
-  --text-on-klein-muted: rgba(245, 247, 255, 0.72);
+  --text-primary: #eef1fa;
+  --text-secondary: #a7b0ca;
+  --text-muted: #707996;
+  --text-on-klein: #f7f9ff;
+  --text-on-klein-muted: rgba(247, 249, 255, 0.74);
 
   --border-subtle: rgba(255, 255, 255, 0.1);
   --border-strong: rgba(255, 255, 255, 0.22);
-  --border-klein: rgba(51, 92, 255, 0.5);
+  --border-klein: rgba(69, 104, 255, 0.52);
 
   --photo-filter: grayscale(100%) contrast(1.08) brightness(0.84);
-  --backdrop-wave: rgba(51, 92, 255, 0.24);
-  --backdrop-grid: rgba(255, 255, 255, 0.035);
-  --ghost-num: rgba(255, 255, 255, 0.045);
-  --shadow-elevated: 0 24px 64px rgba(0, 0, 0, 0.65);
+  --backdrop-wave: rgba(145, 168, 255, 0.24);
+  --backdrop-grid: rgba(255, 255, 255, 0.032);
+  --ghost-num: rgba(255, 255, 255, 0.048);
+  --shadow-elevated: 0 26px 68px rgba(0, 0, 0, 0.68);
 }
 
-/* 画报纪念模式（致敬公众号克莱因蓝 × 纸白 × 黑白胶片高反差排版） */
+/* 海报画报模式（致敬最终版海报：雾白银灰 × 钴蓝 × 暗脊装帧） */
 :root[data-theme='editorial'] {
-  --bg-canvas: #f5f5f5;
+  --bg-canvas: #edf0f8;
   --bg-elevated: #ffffff;
   --bg-card: #ffffff;
-  --bg-card-hover: #f0f2fb;
-  --bg-glass: rgba(245, 245, 245, 0.86);
-  --bg-playlist: #0023b2;
+  --bg-card-hover: #f2f5ff;
+  --bg-glass: rgba(237, 240, 248, 0.88);
+  --bg-playlist: #0015d6;
+  --bg-playlist-spine: #07080e;
   --bg-playlist-row-hover: rgba(255, 255, 255, 0.14);
 
-  --text-primary: #111216;
-  --text-secondary: #424756;
-  --text-muted: #6d7384;
+  --text-primary: #0f1322;
+  --text-secondary: #3f4760;
+  --text-muted: #68718d;
   --text-on-klein: #ffffff;
   --text-on-klein-muted: rgba(255, 255, 255, 0.78);
 
-  --border-subtle: rgba(17, 18, 22, 0.1);
-  --border-strong: rgba(17, 18, 22, 0.24);
-  --border-klein: rgba(0, 35, 178, 0.42);
+  --border-subtle: rgba(0, 21, 214, 0.12);
+  --border-strong: rgba(0, 21, 214, 0.26);
+  --border-klein: rgba(0, 21, 214, 0.45);
 
   --photo-filter: grayscale(100%) contrast(1.12) brightness(0.98);
-  --backdrop-wave: rgba(0, 35, 178, 0.16);
-  --backdrop-grid: rgba(0, 35, 178, 0.04);
-  --ghost-num: rgba(0, 35, 178, 0.065);
-  --shadow-elevated: 0 20px 52px rgba(0, 20, 90, 0.14);
+  --backdrop-wave: rgba(0, 21, 214, 0.18);
+  --backdrop-grid: rgba(0, 21, 214, 0.045);
+  --ghost-num: rgba(0, 21, 214, 0.068);
+  --shadow-elevated: 0 22px 54px rgba(0, 16, 110, 0.16);
 }

@@ -12,8 +12,8 @@ export interface SongCredit {
   originalArtist: string;
   lyricist?: string;
   composer?: string;
-  language: 'zh' | 'en' | 'zh-en';
-  note?: string;
+  language: 'zh' | 'en' | 'zh-en' | 'ko-zh';
+  versionHint?: string;
 }
 
 export interface SongItem {
@@ -25,12 +25,12 @@ export interface SongItem {
   title: string;
   subtitle?: string;
   performers: string[];
-  /** Poetic programme note from 流行组节目单2.docx */
+  /** Poetic programme note */
   intro: string;
   /** Highlighted line offered as default choice in the souvenir ticket generator */
   goldenLine: string;
   credits: SongCredit;
-  /** Stanzas separated by blank arrays for crisp lyric typography */
+  /** Stanzas separated by arrays for calm, spacious lyric typography */
   lyrics: string[][];
 }
 
@@ -39,6 +39,8 @@ export interface ActSectionData {
   number: string;
   roman: string;
   label: string;
+  /** Two-line calligraphic title echoing official poster Pages 2-5 */
+  titleLines: [string, string];
   title: string;
   tagline: string;
   /** Visual mood identifier used by WeightlessBackdrop to morph atmosphere */
@@ -63,14 +65,18 @@ export interface ShowProgramme {
   seasonLabel: string;
   titleLines: string[];
   fullTitle: string;
+  subtitleLine: string;
   englishTitle: string;
   troupeName: string;
   troupeEnglish: string;
+  dateYear: string;
+  dateShort: string;
   dateText: string;
   venueText: string;
+  chaptersSummary: string;
+  sloganLines: [string, string];
   introParagraphs: string[];
   closingParagraphs: string[];
-  manifestoEnglish: string;
   theme: ShowThemeTokens;
   heroMedia: MediaAsset;
   galleryMedia: MediaAsset[];
@@ -83,6 +89,8 @@ export interface WishlistEntry {
   songTitle: string;
   artist: string;
   note?: string;
+  authorId?: string;
+  authorSignature?: string;
   votes: number;
   votedByMe?: boolean;
   createdAt: string;
@@ -97,7 +105,13 @@ export interface WishlistRepository {
   list(showSlug: string): Promise<WishlistEntry[]>;
   add(
     showSlug: string,
-    payload: { songTitle: string; artist: string; note?: string },
+    payload: {
+      songTitle: string;
+      artist: string;
+      note?: string;
+      authorId?: string;
+      authorSignature?: string;
+    },
   ): Promise<WishlistEntry[]>;
   toggleVote(showSlug: string, id: string): Promise<WishlistEntry[]>;
 }

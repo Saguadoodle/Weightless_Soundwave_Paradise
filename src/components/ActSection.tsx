@@ -22,13 +22,6 @@ export function ActSection({ act, index, onSelectSong }: ActSectionProps) {
       </div>
 
       <div className="container">
-        <div className="act-banner">
-          <h2 id={`${act.id}-heading`} className="act-banner__title">
-            {act.label} | {act.title}
-          </h2>
-          <span className="act-banner__roman">ACT {act.roman}</span>
-        </div>
-
         <div className="act-layout">
           <div className="act-visual-col">
             <figure className="parallax-frame" style={{ margin: 0 }}>
@@ -41,7 +34,7 @@ export function ActSection({ act, index, onSelectSong }: ActSectionProps) {
                 />
               </div>
               <figcaption className="parallax-frame__caption">
-                <span>{act.photo.caption ?? `ACT ${act.roman}`}</span>
+                <span>{act.photo.caption ?? `PART ${act.number}`}</span>
                 <span>{act.songs.length} TRACKS</span>
               </figcaption>
             </figure>
@@ -51,9 +44,29 @@ export function ActSection({ act, index, onSelectSong }: ActSectionProps) {
 
           <div className="act-playlist-col">
             <div className="playlist-panel">
-              <div className="playlist-panel__head">
-                <h3 className="playlist-panel__label">Playlist</h3>
-                <span className="playlist-panel__hint">点击曲目展开沉浸歌词</span>
+              <div className="playlist-panel__signature">
+                <span>点击曲目展开沉浸歌词</span>
+                <span>/ Four Seasons /</span>
+              </div>
+
+              <div className="poster-part-header">
+                <div className="poster-part-header__part">
+                  Part{index + 1}
+                </div>
+
+                <div className="poster-part-header__divider" aria-hidden="true">
+                  <span className="poster-part-header__diamond" />
+                  <span className="poster-part-header__line" />
+                </div>
+
+                <h2 id={`${act.id}-heading`} className="poster-part-header__titles">
+                  <span className="poster-part-header__line1">
+                    {act.titleLines[0]}
+                  </span>
+                  <span className="poster-part-header__line2">
+                    {act.titleLines[1]}
+                  </span>
+                </h2>
               </div>
 
               <ol className="song-list">
@@ -67,15 +80,17 @@ export function ActSection({ act, index, onSelectSong }: ActSectionProps) {
                       <span className="song-row__num">{song.actOrder}</span>
 
                       <span className="song-row__body">
-                        <span className="song-row__title-line">
-                          <span className="song-row__title">{song.title}</span>
-                          <span className="song-row__orig">
-                            原唱：{song.credits.originalArtist}
+                        <span className="song-row__top-row">
+                          <span className="song-row__title-wrap">
+                            <span className="song-row__title">{song.title}</span>
+                            <span className="song-row__orig">
+                              {song.credits.originalArtist}
+                            </span>
                           </span>
-                        </span>
 
-                        <span className="song-row__performers">
-                          演唱：{song.performers.join('、')}
+                          <span className="song-row__performers">
+                            {song.performers.join('  ')}
+                          </span>
                         </span>
 
                         <p className="song-row__intro">{song.intro}</p>

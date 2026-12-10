@@ -1,8 +1,8 @@
 {
-  "name": "four-seasons-programme",
-  "version": "1.0.0",
+  "name": "weightless-soundwave-paradise",
+  "version": "1.1.0",
   "private": false,
-  "description": "四季音乐剧团数字场刊与演艺档案平台 · Four Seasons Musical Theatre Digital Programme",
+  "description": "声浪失重乐园 · 校四季音乐剧团期末展演流行专场电子场刊 (Weightless Soundwave Paradise)",
   "type": "module",
   "scripts": {
     "dev": "vite",
