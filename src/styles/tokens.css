@@ -25,9 +25,9 @@
   --scroll-progress: 0;
 }
 
-/* 剧场暗场护眼模式（默认：低眩光深夜钴蓝底，适合礼堂熄灯观演） */
+/* 剧场暗场护眼模式（默认：由页面自行绘制深色，不依赖系统深浅色反色） */
 :root[data-theme='theater'] {
-  color-scheme: dark;
+  color-scheme: only light;
   --bg-canvas: #050712;
   --bg-elevated: #0b0e1e;
   --bg-card: #101428;

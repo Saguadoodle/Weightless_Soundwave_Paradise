@@ -16,14 +16,63 @@ html[data-theme='editorial'],
 html[data-theme='editorial'] body {
   color-scheme: only light;
   background-color: #edf0f8;
+  background-image: linear-gradient(180deg, #edf0f8 0%, #f5f7fd 100%);
+  color: #0f1322;
+}
+
+/* Prevent WeChat iOS / Safari Dark Mode from force-darkening light surfaces in Editorial mode */
+html[data-theme='editorial'] .app-shell {
+  background-color: #edf0f8;
+  background-image: linear-gradient(180deg, #edf0f8 0%, #f5f7fd 100%);
+}
+
+html[data-theme='editorial'] .top-bar {
+  background-color: rgba(244, 246, 252, 0.94);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(240, 244, 252, 0.94));
+}
+
+html[data-theme='editorial'] .hero__ticket-strip,
+html[data-theme='editorial'] .act-step-link,
+html[data-theme='editorial'] .parallax-frame__caption,
+html[data-theme='editorial'] .ticket-form-card,
+html[data-theme='editorial'] .wish-card,
+html[data-theme='editorial'] .wishlist-empty,
+html[data-theme='editorial'] .drawer-sheet,
+html[data-theme='editorial'] .drawer-header,
+html[data-theme='editorial'] .drawer-footer,
+html[data-theme='editorial'] .quick-index-popover {
+  background-color: #ffffff;
+  background-image: linear-gradient(180deg, #ffffff 0%, #fcfdff 100%);
+  color: #0f1322;
+}
+
+html[data-theme='editorial'] .floating-nav {
+  background-color: rgba(255, 255, 255, 0.94);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(243, 246, 253, 0.94));
+}
+
+html[data-theme='editorial'] .field__input,
+html[data-theme='editorial'] .field__select,
+html[data-theme='editorial'] .field__textarea,
+html[data-theme='editorial'] .style-pill:not(.style-pill--active),
+html[data-theme='editorial'] .font-size-group,
+html[data-theme='editorial'] .vote-btn:not(.vote-btn--voted) {
+  background-color: #f2f5fb;
+  background-image: linear-gradient(180deg, #f4f6fc 0%, #eef2fa 100%);
   color: #0f1322;
 }
 
 html[data-theme='theater'],
 html[data-theme='theater'] body {
-  color-scheme: dark;
+  color-scheme: only light;
   background-color: #050712;
+  background-image: linear-gradient(180deg, #050712 0%, #070a18 100%);
   color: #eef1fa;
+}
+
+html[data-theme='theater'] .app-shell {
+  background-color: #050712;
+  background-image: linear-gradient(180deg, #050712 0%, #070a18 100%);
 }
 
 body {
@@ -938,21 +987,7 @@ button {
   color: rgba(255, 255, 255, 0.92);
 }
 
-.song-row__html[data-theme='editorial'],
-html[data-theme='editorial'] body {
-  color-scheme: only light;
-  background-color: #edf0f8;
-  color: #0f1322;
-}
-
-html[data-theme='theater'],
-html[data-theme='theater'] body {
-  color-scheme: dark;
-  background-color: #050712;
-  color: #eef1fa;
-}
-
-body {
+.song-row__body {
   min-width: 0;
 }
 
@@ -1185,21 +1220,7 @@ body {
   font-family: var(--font-mono);
 }
 
-.lyrics-html[data-theme='editorial'],
-html[data-theme='editorial'] body {
-  color-scheme: only light;
-  background-color: #edf0f8;
-  color: #0f1322;
-}
-
-html[data-theme='theater'],
-html[data-theme='theater'] body {
-  color-scheme: dark;
-  background-color: #050712;
-  color: #eef1fa;
-}
-
-body {
+.lyrics-body {
   display: flex;
   flex-direction: column;
   gap: 22px;
