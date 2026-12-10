@@ -96,13 +96,17 @@ export interface WishlistEntry {
   createdAt: string;
 }
 
+export interface WishlistResult {
+  mode: 'local-preview' | 'remote';
+  entries: WishlistEntry[];
+}
+
 /**
- * Storage adapter interface for the future online database (e.g. Cloudflare D1 / Workers KV / Supabase).
- * Currently implemented by LocalWishlistAdapter so the playbill works purely statically with zero backend cost.
+ * Storage adapter interface supporting EdgeOne Pages KV (/api/wishlist) in production
+ * with automatic fallback to LocalStorage in local dev / static-only mirrors.
  */
 export interface WishlistRepository {
-  readonly mode: 'local-preview' | 'remote';
-  list(showSlug: string): Promise<WishlistEntry[]>;
+  list(showSlug: string): Promise<WishlistResult>;
   add(
     showSlug: string,
     payload: {
@@ -112,6 +116,22 @@ export interface WishlistRepository {
       authorId?: string;
       authorSignature?: string;
     },
-  ): Promise<WishlistEntry[]>;
-  toggleVote(showSlug: string, id: string): Promise<WishlistEntry[]>;
+  ): Promise<WishlistResult>;
+  toggleVote(showSlug: string, id: string): Promise<WishlistResult>;
+  verifyAdmin(token: string): Promise<{ ok: boolean; error?: string }>;
+  adminUpdate(
+    showSlug: string,
+    token: string,
+    payload: {
+      id: string;
+      songTitle: string;
+      artist: string;
+      note?: string;
+    },
+  ): Promise<WishlistResult>;
+  adminDelete(
+    showSlug: string,
+    token: string,
+    id: string,
+  ): Promise<WishlistResult>;
 }

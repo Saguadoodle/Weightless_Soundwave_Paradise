@@ -1665,6 +1665,52 @@ button {
   line-height: 1.8;
 }
 
+.admin-unlock-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-klein);
+}
+
+.admin-unlock-bar .field__input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.admin-edit-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-icon-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  display: grid;
+  place-items: center;
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+}
+
+.admin-icon-btn:hover {
+  border-color: var(--border-klein);
+  background: var(--klein-tint);
+  color: var(--text-primary);
+}
+
+.admin-icon-btn--danger:hover {
+  border-color: rgba(255, 93, 115, 0.6);
+  background: rgba(255, 93, 115, 0.14);
+  color: #ff5d73;
+}
+
 /* =========================================================
    Floating Bottom Film-Strip Capsule Navigator
    ========================================================= */
