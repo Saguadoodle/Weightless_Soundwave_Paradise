@@ -27,6 +27,7 @@
 
 /* 剧场暗场护眼模式（默认：低眩光深夜钴蓝底，适合礼堂熄灯观演） */
 :root[data-theme='theater'] {
+  color-scheme: dark;
   --bg-canvas: #050712;
   --bg-elevated: #0b0e1e;
   --bg-card: #101428;
@@ -53,8 +54,9 @@
   --shadow-elevated: 0 26px 68px rgba(0, 0, 0, 0.68);
 }
 
-/* 海报画报模式（致敬最终版海报：雾白银灰 × 钴蓝 × 暗脊装帧） */
+/* 海报画报模式（致敬最终版海报：雾白银灰 × 钴蓝 × 暗脊装帧，强制不受系统深色模式反色影响） */
 :root[data-theme='editorial'] {
+  color-scheme: only light;
   --bg-canvas: #edf0f8;
   --bg-elevated: #ffffff;
   --bg-card: #ffffff;

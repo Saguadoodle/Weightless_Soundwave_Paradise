@@ -74,11 +74,17 @@ export function CreditsFooter({ show }: CreditsFooterProps) {
                 ))}
               </div>
 
-              <div className="portal-bridge">
-                <strong style={{ color: '#FFFFFF', display: 'block', marginBottom: 4 }}>
-                  四季音乐剧团数字档案 · FOUR SEASONS PORTAL
-                </strong>
-                本期《{show.fullTitle}》电子场刊基于可扩展的剧团数字档案架构构建，未来将直接归档并入「四季」校音乐剧团官网（包含历届展演场刊、剧团动态与师生风采）。
+              <div className="wechat-qr-box">
+                <div className="wechat-qr-box__frame">
+                  <img
+                    src="./media/shows/2026-winter-pop/wechat-qr.png"
+                    alt="校四季音乐剧团微信公众号二维码"
+                    loading="lazy"
+                  />
+                </div>
+                <p className="wechat-qr-box__label">
+                  长按识别或扫码关注「{show.troupeName}」公众号
+                </p>
               </div>
             </div>
           </div>

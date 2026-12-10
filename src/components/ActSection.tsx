@@ -1,4 +1,4 @@
-import { BookOpenText } from 'lucide-react';
+import { BookOpenText, ChevronRight } from 'lucide-react';
 import type { ActSectionData, SongItem } from '../types/programme';
 
 interface ActSectionProps {
@@ -98,8 +98,9 @@ export function ActSection({ act, index, onSelectSong }: ActSectionProps) {
 
                       <span className="song-row__action">
                         <span className="lyric-chip">
-                          <BookOpenText size={12} />
-                          <span>歌词</span>
+                          <BookOpenText size={13} />
+                          <span>查看歌词</span>
+                          <ChevronRight size={13} />
                         </span>
                       </span>
                     </button>

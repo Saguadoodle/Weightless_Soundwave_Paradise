@@ -105,14 +105,12 @@ export function TicketGenerator({
   allSongs,
   preselectedSongId,
 }: TicketGeneratorProps) {
-  const [audienceId, setAudienceId] = useState('@失重旅人');
-  const [signature, setSignature] = useState('临港117前排听众 · 沉浸在声浪里');
+  const [audienceId, setAudienceId] = useState('');
+  const [signature, setSignature] = useState('');
   const [selectedSongId, setSelectedSongId] = useState(
     preselectedSongId || allSongs[0]?.id || '',
   );
-  const [customMessage, setCustomMessage] = useState(
-    allSongs[0]?.goldenLine || '当音乐消解现实的重量，所有情绪随声浪自由漂浮。',
-  );
+  const [customMessage, setCustomMessage] = useState('');
   const [style, setStyle] = useState<TicketStyle>('poster');
   const [ticketNo, setTicketNo] = useState(() =>
     String(Math.floor(1000 + Math.random() * 9000)),
@@ -125,7 +123,6 @@ export function TicketGenerator({
     const found = allSongs.find((s) => s.id === preselectedSongId);
     if (found) {
       setSelectedSongId(found.id);
-      setCustomMessage(found.goldenLine);
     }
   }, [preselectedSongId, allSongs]);
 
@@ -263,13 +260,16 @@ export function TicketGenerator({
 
     ctx.fillStyle = p.titleColor;
     ctx.font = '700 34px -apple-system, "PingFang SC", sans-serif';
-    ctx.fillText((audienceId.trim() || '@失重旅人').slice(0, 16), 66, 836);
+    ctx.fillText((audienceId.trim() || '失重听众').slice(0, 16), 66, 836);
 
-    // Personal Signature Pill
-    const sigText = signature.trim() || 'ESCAPE THE GRAVITY · DIVE INTO THE MUSIC';
+    // Personal Signature (only show prefix when filled; otherwise subtle slogan)
+    const trimmedSig = signature.trim();
     ctx.fillStyle = p.mutedColor;
     ctx.font = '500 19px -apple-system, "PingFang SC", sans-serif';
-    const sigLines = wrapCanvasText(ctx, `签名：${sigText}`, W - 136, 2);
+    const sigDisplay = trimmedSig
+      ? `签名：${trimmedSig}`
+      : 'ESCAPE THE GRAVITY · DIVE INTO THE MUSIC';
+    const sigLines = wrapCanvasText(ctx, sigDisplay, W - 136, 2);
     sigLines.forEach((line, i) => {
       ctx.fillText(line, 66, 876 + i * 28);
     });
@@ -362,10 +362,6 @@ export function TicketGenerator({
 
   const handleSongChange = (id: string) => {
     setSelectedSongId(id);
-    const found = allSongs.find((s) => s.id === id);
-    if (found) {
-      setCustomMessage(found.goldenLine);
-    }
   };
 
   const handleDownload = () => {
@@ -449,7 +445,7 @@ export function TicketGenerator({
                 maxLength={54}
                 value={customMessage}
                 onChange={(e) => setCustomMessage(e.target.value)}
-                placeholder="默认带入所选曲目金句，也可以写下给演员或今晚的留言"
+                placeholder="留空则默认印上所选曲目金句，例如：今晚的现场太好听了！"
               />
             </label>
 

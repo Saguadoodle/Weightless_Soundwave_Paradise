@@ -129,7 +129,7 @@ export function WishlistSection({ showSlug }: WishlistSectionProps) {
                 maxLength={80}
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
-                placeholder="想听独唱还是大合唱？或者写一句给演员的话"
+                placeholder="例如：想听独唱还是大合唱，或写一句给演员的话"
               />
             </label>
 
@@ -152,49 +152,65 @@ export function WishlistSection({ showSlug }: WishlistSectionProps) {
           </form>
 
           <div className="wishlist-list" role="list" aria-label="观众心愿歌单">
-            {entries.map((item, idx) => (
-              <div key={item.id} className="wish-card" role="listitem">
-                <span className="wish-card__rank">
-                  {String(idx + 1).padStart(2, '0')}
+            {entries.length === 0 ? (
+              <div className="wishlist-empty">
+                <strong style={{ display: 'block', marginBottom: 6, color: 'var(--text-primary)' }}>
+                  暂无心愿曲目上榜
+                </strong>
+                <span>
+                  成为第一位许愿的观众吧！写下你最想听的歌，票数高的曲目将按真实热度实时排序，作为下期展演备选。
                 </span>
-                <div className="wish-card__info">
-                  <h3 className="wish-card__title">
-                    {item.songTitle}
-                    <span className="wish-card__artist">{item.artist}</span>
-                  </h3>
-                  {item.note ? (
-                    <p className="wish-card__note">{item.note}</p>
-                  ) : null}
-                  {item.authorId || item.authorSignature ? (
-                    <div className="wish-card__author">
-                      {item.authorId ? (
-                        <span className="wish-card__author-id">
-                          {item.authorId}
-                        </span>
-                      ) : null}
-                      {item.authorSignature ? (
-                        <span>· {item.authorSignature}</span>
-                      ) : null}
-                    </div>
-                  ) : null}
-                </div>
-                <button
-                  type="button"
-                  className={`vote-btn ${
-                    item.votedByMe ? 'vote-btn--voted' : ''
-                  }`}
-                  onClick={() => handleVote(item.id)}
-                  aria-pressed={Boolean(item.votedByMe)}
-                  aria-label={`为《${item.songTitle}》投票`}
-                >
-                  <Heart
-                    size={13}
-                    fill={item.votedByMe ? 'currentColor' : 'none'}
-                  />
-                  <span>{item.votes}</span>
-                </button>
               </div>
-            ))}
+            ) : (
+              entries.map((item, idx) => (
+                <div key={item.id} className="wish-card" role="listitem">
+                  <span className="wish-card__rank">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <div className="wish-card__info">
+                    <h3 className="wish-card__title">
+                      {item.songTitle}
+                      {item.artist ? (
+                        <span className="wish-card__artist">{item.artist}</span>
+                      ) : null}
+                    </h3>
+                    {item.note ? (
+                      <p className="wish-card__note">{item.note}</p>
+                    ) : null}
+                    {item.authorId || item.authorSignature ? (
+                      <div className="wish-card__author">
+                        {item.authorId ? (
+                          <span className="wish-card__author-id">
+                            {item.authorId}
+                          </span>
+                        ) : null}
+                        {item.authorSignature ? (
+                          <span>
+                            {item.authorId ? '· ' : ''}
+                            {item.authorSignature}
+                          </span>
+                        ) : null}
+                      </div>
+                    ) : null}
+                  </div>
+                  <button
+                    type="button"
+                    className={`vote-btn ${
+                      item.votedByMe ? 'vote-btn--voted' : ''
+                    }`}
+                    onClick={() => handleVote(item.id)}
+                    aria-pressed={Boolean(item.votedByMe)}
+                    aria-label={`为《${item.songTitle}》投票`}
+                  >
+                    <Heart
+                      size={13}
+                      fill={item.votedByMe ? 'currentColor' : 'none'}
+                    />
+                    <span>{item.votes}</span>
+                  </button>
+                </div>
+              ))
+            )}
           </div>
         </div>
       </div>
