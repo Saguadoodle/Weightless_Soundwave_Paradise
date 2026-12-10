@@ -59,13 +59,14 @@ button {
 .app-shell {
   position: relative;
   min-height: 100vh;
+  min-height: 100dvh;
   isolation: isolate;
 }
 
 .main-stage {
   position: relative;
   z-index: 2;
-  padding-bottom: 112px;
+  padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px));
 }
 
 .container {
@@ -168,6 +169,8 @@ button {
   font-weight: 500;
   letter-spacing: 0.02em;
   text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition:
     background-color 0.25s ease,
     border-color 0.25s ease,
@@ -1115,6 +1118,7 @@ button {
 .drawer-scroll {
   flex: 1;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   padding: 22px 24px 36px;
   overscroll-behavior: contain;
 }
@@ -1717,6 +1721,10 @@ button {
 }
 
 @media (max-width: 540px) {
+  .container {
+    width: calc(100% - 24px);
+  }
+
   .top-pill__label-hide-sm {
     display: none;
   }
@@ -1725,12 +1733,42 @@ button {
     grid-template-columns: 1fr;
   }
 
+  /* Prevent iOS Safari auto-zoom when focusing form inputs */
+  .field__input,
+  .field__select,
+  .field__textarea {
+    font-size: 16px;
+  }
+
   .playlist-panel {
     border-left-width: 10px;
+    padding: 20px 16px;
+  }
+
+  .poster-part-header {
+    gap: 12px;
+  }
+
+  .poster-part-header__part {
+    font-size: 30px;
+  }
+
+  .poster-part-header__line1,
+  .poster-part-header__line2 {
+    font-size: 26px;
   }
 
   .song-row__btn {
-    grid-template-columns: 34px 1fr;
+    grid-template-columns: 32px 1fr;
+    padding: 14px 6px 12px;
+  }
+
+  .song-row__title {
+    font-size: 20px;
+  }
+
+  .song-row__performers {
+    font-size: 15px;
   }
 
   .song-row__action {
@@ -1739,8 +1777,47 @@ button {
     padding-top: 6px;
   }
 
+  .hero {
+    padding: 76px 0 36px;
+  }
+
   .poster-canvas {
-    min-height: 490px;
+    aspect-ratio: auto;
+    min-height: 500px;
+    padding: 22px 18px;
+  }
+
+  .poster-canvas__title {
+    font-size: clamp(27px, 7.6vw, 38px);
+  }
+
+  .poster-canvas__subtitle {
+    font-size: clamp(20px, 5.6vw, 28px);
+  }
+
+  .poster-canvas__from {
+    font-size: clamp(18px, 4.8vw, 24px);
+    margin-top: 26px;
+  }
+
+  .poster-canvas__footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .poster-canvas__slogan {
+    text-align: left;
+  }
+
+  .floating-nav {
+    gap: 2px;
+    padding: 5px;
+  }
+
+  .floating-nav__btn {
+    padding: 0 10px;
+    height: 36px;
   }
 
   .triptych {

@@ -176,12 +176,12 @@ export function TicketGenerator({
 
     // Top Header: Troupe name (left) & Date + Serial (right)
     ctx.fillStyle = p.useMist ? '#16268A' : p.titleColor;
-    ctx.font = '700 22px "Noto Serif SC", "Songti SC", serif';
+    ctx.font = '700 22px "Songti SC", "STSong", Georgia, serif';
     ctx.fillText(show.troupeName, 66, 78);
 
     ctx.textAlign = 'right';
     ctx.fillStyle = p.mutedColor;
-    ctx.font = '600 18px "Space Grotesk", monospace';
+    ctx.font = '600 18px "SF Mono", Menlo, monospace';
     ctx.fillText(`${show.dateYear} ${show.dateShort} · NO. FS-${ticketNo}`, W - 56, 76);
     ctx.textAlign = 'left';
 
@@ -204,18 +204,18 @@ export function TicketGenerator({
     // Right-aligned Poster Title Block (exact hierarchy from Page 1)
     ctx.textAlign = 'right';
     ctx.fillStyle = p.mutedColor;
-    ctx.font = '500 22px "Noto Sans SC", "PingFang SC", sans-serif';
+    ctx.font = '500 22px -apple-system, "PingFang SC", sans-serif';
     ctx.fillText(show.dateText, W - 62, 344);
     ctx.fillText(show.venueText, W - 62, 378);
 
     ctx.fillStyle = p.titleColor;
-    ctx.font = '900 58px "Noto Sans SC", "PingFang SC", sans-serif';
+    ctx.font = '900 56px -apple-system, "PingFang SC", sans-serif';
     ctx.fillText(`『${show.fullTitle}』`, W - 54, 464);
 
-    ctx.font = '400 38px "Noto Serif SC", "Songti SC", serif';
+    ctx.font = '400 38px "Songti SC", "STSong", Georgia, serif';
     ctx.fillText(show.subtitleLine, W - 62, 524);
 
-    ctx.font = '500 26px "Noto Serif SC", "Songti SC", serif';
+    ctx.font = '500 26px "Songti SC", "STSong", Georgia, serif';
     ctx.fillStyle = p.mutedColor;
     ctx.fillText(`From ${show.troupeName}`, W - 62, 586);
 
@@ -229,11 +229,11 @@ export function TicketGenerator({
 
     ctx.textAlign = 'left';
     ctx.fillStyle = p.mutedColor;
-    ctx.font = '500 16px "Noto Sans SC", sans-serif';
+    ctx.font = '500 16px -apple-system, "PingFang SC", sans-serif';
     ctx.fillText(`* * *   ${show.chaptersSummary}`, 66, 670);
 
     ctx.textAlign = 'right';
-    ctx.font = '600 16px "Cormorant Garamond", Georgia, serif';
+    ctx.font = '600 16px "Baskerville", Georgia, serif';
     ctx.fillText(show.sloganLines[0], W - 62, 666);
     ctx.fillText(show.sloganLines[1], W - 62, 688);
     ctx.textAlign = 'left';
@@ -258,17 +258,17 @@ export function TicketGenerator({
 
     // Personal Pass Details: Audience ID + Signature + Highlight Track
     ctx.fillStyle = p.mutedColor;
-    ctx.font = '700 15px "Space Grotesk", sans-serif';
+    ctx.font = '700 15px -apple-system, sans-serif';
     ctx.fillText('AUDIENCE ID / 观演者', 66, 790);
 
     ctx.fillStyle = p.titleColor;
-    ctx.font = '700 34px "Noto Sans SC", "PingFang SC", sans-serif';
+    ctx.font = '700 34px -apple-system, "PingFang SC", sans-serif';
     ctx.fillText((audienceId.trim() || '@失重旅人').slice(0, 16), 66, 836);
 
     // Personal Signature Pill
     const sigText = signature.trim() || 'ESCAPE THE GRAVITY · DIVE INTO THE MUSIC';
     ctx.fillStyle = p.mutedColor;
-    ctx.font = '500 19px "Noto Sans SC", "PingFang SC", sans-serif';
+    ctx.font = '500 19px -apple-system, "PingFang SC", sans-serif';
     const sigLines = wrapCanvasText(ctx, `签名：${sigText}`, W - 136, 2);
     sigLines.forEach((line, i) => {
       ctx.fillText(line, 66, 876 + i * 28);
@@ -277,15 +277,15 @@ export function TicketGenerator({
     // Selected Track Row with poster-style fading gradient underline
     const trackY = 958;
     ctx.fillStyle = p.mutedColor;
-    ctx.font = '700 15px "Space Grotesk", sans-serif';
+    ctx.font = '700 15px -apple-system, sans-serif';
     ctx.fillText('HIGHLIGHT TRACK / 本场心动曲目', 66, trackY);
 
     ctx.fillStyle = p.titleColor;
-    ctx.font = '700 30px "Noto Serif SC", "Songti SC", serif';
+    ctx.font = '700 30px "Kaiti SC", "Songti SC", Georgia, serif';
     ctx.fillText(`《${selectedSong.title}》`, 62, trackY + 42);
 
     ctx.fillStyle = p.mutedColor;
-    ctx.font = '400 18px "Noto Sans SC", sans-serif';
+    ctx.font = '400 18px -apple-system, "PingFang SC", sans-serif';
     const perfLine = `演唱：${selectedSong.performers.slice(0, 4).join('、')}${
       selectedSong.performers.length > 4 ? ' 等' : ''
     }   ·   原唱：${selectedSong.credits.originalArtist}`;
@@ -306,11 +306,11 @@ export function TicketGenerator({
     ctx.fillRect(66, boxY, 5, 138);
 
     ctx.fillStyle = p.mutedColor;
-    ctx.font = '600 14px "Space Grotesk", sans-serif';
+    ctx.font = '600 14px -apple-system, sans-serif';
     ctx.fillText('NOTE / 留给今晚的一句话', 90, boxY + 28);
 
     ctx.fillStyle = p.bodyColor;
-    ctx.font = '500 22px "Noto Serif SC", "Songti SC", serif';
+    ctx.font = '500 22px "Songti SC", Georgia, serif';
     const messageText = `“${customMessage.trim() || selectedSong.goldenLine}”`;
     const quoteLines = wrapCanvasText(ctx, messageText, W - 180, 3);
     quoteLines.forEach((line, idx) => {
@@ -319,15 +319,15 @@ export function TicketGenerator({
 
     // Bottom Footer & Barcode
     ctx.fillStyle = p.mutedColor;
-    ctx.font = '700 14px "Space Grotesk", sans-serif';
+    ctx.font = '700 14px -apple-system, sans-serif';
     ctx.fillText('WEIGHTLESS SOUNDWAVE PARADISE', 66, 1266);
 
     ctx.fillStyle = p.titleColor;
-    ctx.font = '700 20px "Noto Sans SC", sans-serif';
+    ctx.font = '700 20px -apple-system, "PingFang SC", sans-serif';
     ctx.fillText(`${show.dateText} · 学术楼 117`, 66, 1298);
 
     ctx.fillStyle = p.mutedColor;
-    ctx.font = '400 15px "Noto Sans SC", sans-serif';
+    ctx.font = '400 15px -apple-system, "PingFang SC", sans-serif';
     ctx.fillText(`${show.troupeName} · 电子场刊纪念票根`, 66, 1328);
 
     const barsX = W - 246;
@@ -342,7 +342,7 @@ export function TicketGenerator({
       cursor += width * 2.55 + 2;
     });
 
-    ctx.font = '500 13px "Space Grotesk", monospace';
+    ctx.font = '500 13px "SF Mono", Menlo, monospace';
     ctx.fillText(`WSP-2026-${ticketNo}`, barsX, 1326);
 
     try {

@@ -6,11 +6,12 @@
   --klein-glow: rgba(0, 21, 214, 0.44);
   --klein-tint: rgba(69, 104, 255, 0.14);
 
-  --font-display: 'Noto Serif SC', 'Songti SC', Georgia, serif;
-  --font-calligraphy: 'Ma Shan Zheng', 'Noto Serif SC', 'Kaiti SC', cursive, serif;
-  --font-editorial-serif: 'Cormorant Garamond', 'Noto Serif SC', Georgia, serif;
-  --font-sans: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
-  --font-mono: 'Space Grotesk', ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* 100% zero-network system & iOS/Android native editorial font stacks (no Google Fonts, instant load without VPN) */
+  --font-display: 'Songti SC', 'STSong', 'Noto Serif SC', 'SimSun', Georgia, serif;
+  --font-calligraphy: 'Kaiti SC', 'STKaiti', 'KaiTi', 'BiauKai', 'Songti SC', serif;
+  --font-editorial-serif: 'Baskerville', 'Didot', 'Bodoni 72', 'Songti SC', Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
