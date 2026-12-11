@@ -92,7 +92,7 @@ export function App() {
 
       <FloatingNowBar
         acts={show.acts}
-        activeActId={activeAct.actId}
+        activeSectionId={activeAct.sectionId}
         onSelectSong={setSelectedSong}
       />
 

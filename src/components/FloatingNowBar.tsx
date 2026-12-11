@@ -4,13 +4,13 @@ import type { ActSectionData, SongItem } from '../types/programme';
 
 interface FloatingNowBarProps {
   acts: ActSectionData[];
-  activeActId: string;
+  activeSectionId: string;
   onSelectSong: (song: SongItem) => void;
 }
 
 export function FloatingNowBar({
   acts,
-  activeActId,
+  activeSectionId,
   onSelectSong,
 }: FloatingNowBarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -101,7 +101,7 @@ export function FloatingNowBar({
               key={act.id}
               href={`#${act.id}`}
               className={`floating-nav__btn ${
-                activeActId === act.id && !menuOpen
+                activeSectionId === act.id && !menuOpen
                   ? 'floating-nav__btn--active'
                   : ''
               }`}
@@ -113,8 +113,13 @@ export function FloatingNowBar({
 
           <a
             href="#ticket-studio"
-            className="floating-nav__btn"
+            className={`floating-nav__btn ${
+              activeSectionId === 'ticket-studio' && !menuOpen
+                ? 'floating-nav__btn--active'
+                : ''
+            }`}
             onClick={() => setMenuOpen(false)}
+            aria-label="专属纪念票根"
           >
             <Ticket size={14} />
             <span className="top-pill__label-hide-sm">票根</span>
@@ -122,8 +127,13 @@ export function FloatingNowBar({
 
           <a
             href="#wishlist"
-            className="floating-nav__btn"
+            className={`floating-nav__btn ${
+              activeSectionId === 'wishlist' && !menuOpen
+                ? 'floating-nav__btn--active'
+                : ''
+            }`}
             onClick={() => setMenuOpen(false)}
+            aria-label="下期心愿歌单"
           >
             <Sparkles size={14} />
             <span className="top-pill__label-hide-sm">心愿</span>
